@@ -102,6 +102,9 @@
     .tarion li::after { display: none; }
     .block { padding-block: 44px; }
   }
+
+  /* V2 marketing design */
+  .hero{background:var(--mist)}.hero .wrap{padding-block:66px 58px;gap:60px}.hero h1{font-size:clamp(2.65rem,5vw,4.3rem);letter-spacing:-.055em;line-height:1.02}.hero h1 span{color:var(--spruce)}.eyebrow{color:var(--spruce);font-size:.75rem;font-weight:800;letter-spacing:.14em}.hero .sub{font-size:1.17rem;max-width:48ch;line-height:1.6}.product-stage{border-radius:36px;background:var(--spruce-soft);padding:26px 22px 16px;display:grid;justify-items:center;gap:9px}.product-phone{background:#f4f6f2;color:#182b24;border:7px solid #1f4a3f;border-radius:32px;padding:17px;max-width:330px;width:100%;box-shadow:0 20px 50px #132b2525;font-size:12px;line-height:1.35;display:grid;gap:11px}.phone-header{display:flex;align-items:center;gap:8px;font-size:16px}.phone-mark{background:#1f4a3f;color:#cbe69b;padding:4px 8px;border-radius:10px}.phone-demo{margin-left:auto;color:#53665d;font-size:10px}.phone-kicker{font-size:9px;color:#53665d;letter-spacing:.12em;font-weight:800;margin-top:4px}.product-phone h2{font-family:system-ui,sans-serif;color:#182b24;font-size:21px;letter-spacing:-.04em;margin-top:-9px}.phone-sub{color:#53665d;margin-top:-9px}.phone-seg{background:#fff;border:1px solid #dce5dd;border-radius:12px;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;font-size:10px;color:#53665d}.phone-seg b{background:#1f4a3f;color:#fff;border-radius:8px;padding:8px 2px}.phone-score{background:#1f4a3f;color:#fff;padding:15px;border-radius:20px;display:grid;gap:10px}.phone-score>small{font-size:9px;letter-spacing:.09em;color:#d5e9df;font-weight:700}.phone-score-row{display:flex;gap:13px;align-items:center}.phone-ring{width:83px;height:83px;flex:none;border:7px solid #cbe69b;border-left-color:#54766a;border-radius:50%;display:grid;place-content:center;text-align:center}.phone-ring strong{font-size:27px;line-height:1}.phone-ring small{font-size:9px;color:#d5e9df}.phone-score-row b{font-size:17px}.phone-score-row p{color:#d5e9df;font-size:10px;margin:3px 0 5px}.phone-score-row span{font-size:10px;color:#cbe69b;font-weight:700}.phone-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.phone-actions div{display:grid;gap:6px;border-radius:13px;background:#fff;border:1px solid #dce5dd;padding:9px;font-weight:700;font-size:10px}.phone-actions div span{width:25px;height:25px;background:#e1ece8;border-radius:8px;display:grid;place-items:center;color:#1f4a3f;font-size:16px}.phone-priorities{display:grid;gap:8px}.phone-priorities>strong{font-size:14px}.phone-priorities>div{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:9px;border:1px solid #dce5dd}.phone-task-icon{background:#e1ece8;color:#1f4a3f;border-radius:8px;width:27px;height:27px;display:grid;place-items:center}.phone-priorities>div>span:nth-child(2){flex:1}.phone-priorities small{display:block;color:#53665d}.phone-nav{display:flex;justify-content:space-around;color:#53665d;font-size:10px;border-top:1px solid #dce5dd;padding-top:10px}.phone-nav b{color:#1f4a3f}.stage-caption{color:var(--muted);font-size:.75rem}.features{gap:16px}.feature{padding:22px;border:1px solid var(--line);background:var(--paper);border-radius:22px;grid-template-columns:44px 1fr}.feature .draw{width:44px;height:44px}.feature h3{font-size:1.1rem}.season,.join,.faq details{border-radius:20px}.block{padding-block:70px}.tarion li{padding-right:20px}.top .wrap{padding-block:18px}.top .nav a{font-weight:600}.hero .btn{border-radius:14px}.hero .soon{font-size:.9rem}@media(max-width:680px){.hero .wrap{padding-block:36px;gap:28px}.product-stage{padding:18px}.hero h1{font-size:2.8rem}.block{padding-block:44px}.feature{padding:18px}}
 </style>
 
 </head>
@@ -124,39 +127,18 @@
   <section class="hero">
     <div class="wrap">
       <div class="lead">
-        <h1>Home maintenance, on time, made for Ontario.</h1>
-        <p class="sub">MyFirstKey tells you what your home needs and when, keeps every bill and warranty in one place, and helps when something breaks.</p>
+        <span class="eyebrow">BUILT FOR ONTARIO HOMES</span><h1>Take care of your home. <span>Without the guesswork.</span></h1>
+        <p class="sub">Know what needs attention, track warranty deadlines and keep your home’s records together. One calm, organized place for everything.</p>
         <div class="ctas">
-          <a class="btn solid" href="#features">See what it does</a>
-          <a class="btn" href="#rentals">I'm a landlord or a pro</a>
+          <a class="btn solid" href="get.html">Get MyFirstKey</a>
+          <a class="btn" href="#features">Explore features</a>
         </div>
         <p class="soon">Free for homeowners. Coming soon to iPhone and Android.</p>
       </div>
 
-      <svg class="tag-art" viewBox="0 0 410 320" role="img" aria-label="A yellow key tag on a key ring. It reads: Reminder. Taps off, October 20, before the frost.">
-        <circle class="ring" cx="96" cy="62" r="34"/>
-        <g class="swing">
-          <g transform="translate(70 94) rotate(18)">
-            <rect class="key" x="-6" y="38" width="12" height="86" rx="3"/>
-            <path class="key" d="M6 96h13v9H6M6 110h9v9H6"/>
-            <circle class="key" cx="0" cy="20" r="20"/>
-            <circle class="hole" cx="0" cy="20" r="6"/>
-          </g>
-          <path class="cord" d="M124 78 C160 104 158 176 170 216"/>
-          <g transform="translate(128 120) rotate(-7)">
-            <path class="tag" d="M0 44 L42 2 H226 a16 16 0 0 1 16 16 V184 a16 16 0 0 1 -16 16 H42 L0 158 Z"/>
-            <path class="tag-edge" d="M8 47 L45 10 H224 a10 10 0 0 1 10 10 V182 a10 10 0 0 1 -10 10 H45 L8 155 Z"/>
-            <circle class="hole" cx="30" cy="101" r="11"/>
-            <text class="mini" x="60" y="54">Reminder</text>
-            <text class="big" x="58" y="100">Taps off</text>
-            <text class="small" x="60" y="134">Oct 20</text>
-            <text class="mini" x="60" y="156">Before the frost</text>
-            <g class="tap" transform="translate(176 132) scale(1.1)">
-              <rect x="4" y="10" width="8" height="30"/><path d="M12 22h16a6 6 0 0 1 6 6v4"/><path d="M20 22v-6M15 14h10"/><path d="M34 36v2M31 41l-1 2M37 41l1 2"/>
-            </g>
-          </g>
-        </g>
-      </svg>
+      <div class="product-stage" aria-label="Illustrative MyFirstKey dashboard using sample data">
+        <div class="product-phone"><div class="phone-header"><span class="phone-mark">⌂</span><strong>MyFirstKey</strong><span class="phone-demo">Preview</span></div><p class="phone-kicker">YOUR HOME</p><h2>12 Maple Ridge Cres</h2><p class="phone-sub">Detached · Built 2026</p><div class="phone-seg"><b>Overview</b><span>Maintenance</span><span>Warranty</span></div><div class="phone-score"><small>YOUR MAINTENANCE SCORE</small><div class="phone-score-row"><div class="phone-ring"><strong>82</strong><small>out of 100</small></div><div><b>Good</b><p>Based on maintenance records, not an inspection.</p><span>See what counts →</span></div></div></div><div class="phone-actions"><div><span>✦</span>Ask helper</div><div><span>▣</span>Scan document</div><div><span>▤</span>My records</div></div><div class="phone-priorities"><strong>Maintenance priorities</strong><div><span class="phone-task-icon">▤</span><span><b>Change furnace filter</b><small>Due soon</small></span><span>›</span></div><div><span class="phone-task-icon">✓</span><span><b>Test smoke &amp; CO alarms</b><small>Upcoming</small></span><span>›</span></div></div><div class="phone-nav"><b>Home</b><span>Helper</span><span>Records</span><span>Account</span></div></div><p class="stage-caption">Illustrative preview · Sample home</p>
+      </div>
     </div>
   </section>
 
@@ -255,11 +237,11 @@
         <p>Ontario's new-home warranty from Tarion has deadlines that are easy to miss. Add your possession date and MyFirstKey reminds you before each form closes.</p>
       </header>
       <ol class="tarion">
-        <li><h3>30-Day Form</h3><p>Due in your first 30 days in the home.</p></li>
-        <li><h3>Year-End Form</h3><p>Due in the last 30 days of your first year.</p></li>
-        <li><h3>Second-Year Form</h3><p>Due in the last 30 days of your second year.</p></li>
+        <li><h3>Initial &amp; mid-year</h3><p>Track early warranty submission windows.</p></li>
+        <li><h3>Year-end &amp; second year</h3><p>Keep your records ready for applicable deadlines.</p></li>
+        <li><h3>Major structural defects</h3><p>Track applicable coverage through year seven.</p></li>
       </ol>
-      <p style="color: var(--muted); max-width: 60ch;">Keep a list of problems as you find them, so each form is quick to fill in. When something looks like a builder defect, the helper tells you to log it for the warranty before paying for a repair.</p>
+      <p style="color: var(--muted); max-width: 60ch;">Save photos and correspondence as you find issues. Coverage and deadlines depend on your home and warranty start date; always confirm in Tarion MyHome.</p>
     </div>
   </section>
 
