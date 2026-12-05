@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://myfirstkey.ca/sitemap.xml

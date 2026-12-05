@@ -2,7 +2,7 @@
    Layout: one calm column of bands; the yellow key tag in the hero is the only loud thing. */
 :root {
   --paper: #ffffff;
-  --mist: #eef2f0;
+  --mist: #f4f6f2;
   --ink: #15211d;
   --muted: #55655f;
   --line: #d6dfdb;
@@ -14,7 +14,7 @@
   --alert: #b3362b;
   --alert-soft: #f8e3e0;
   --sun: #f2b630;
-  --display: "Zilla Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+  --display: system-ui, -apple-system, "Segoe UI", sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -87,7 +87,7 @@ p { margin: 0; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none;
+  padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: 1rem; text-decoration: none;
   border: 2px solid var(--spruce); color: var(--spruce); background: transparent; font-family: var(--body);
 }
 .btn.solid { background: var(--spruce); color: var(--on-spruce); }
