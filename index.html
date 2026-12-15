@@ -59,133 +59,106 @@ h2{font-size:clamp(34px,4.8vw,62px)}.lede{font-size:clamp(17px,1.45vw,21px);colo
 </header>
 
 <style>
-.scene{position:relative;height:540vh;background:var(--deep);color:#fff}
-@media (max-width:979px){.scene{height:480vh}}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(110% 85% at 72% 42%,#1d5142 0%,#123a30 45%,#0a211c 100%)}
-.pin>*{position:absolute}
-.cap{left:max(5vw,16px);width:min(36vw,560px);top:50%;transform:translateY(calc(-50% + var(--ty,0px)));z-index:6}
-.cap h1{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.04em}
-.cap h2{font-size:clamp(30px,3.9vw,58px);color:#fff}
+/* Openings: three concepts, one shown at a time. */
+.cs{position:relative;height:520vh;background:#0a211c;color:#fff;display:none}
+.cs.on{display:block}
+@media (max-width:979px){.cs{height:460vh}}
+.cpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cpin>*{position:absolute}
+.cap{left:max(5vw,16px);width:min(36vw,560px);top:50%;transform:translateY(calc(-50% + var(--ty,0px)));z-index:9;opacity:0;visibility:hidden}
+.cap.c0{opacity:1;visibility:visible}
+.cap h1{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.04em;color:inherit}
+.cap h2{font-size:clamp(30px,3.9vw,58px);color:inherit}
 .cap p{color:#cfe2db;font-size:clamp(17px,1.35vw,20px);margin-top:18px;max-width:36ch}
 .cap .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .cap p.note{font-size:15px;color:#a9c7bc;margin-top:16px}
-#strands{inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-#strands path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#strands .sh path{stroke:#03130e}#strands .hi path{stroke:#fff}
-#strands .rg circle{fill:none;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:ping 1.6s ease-out infinite}
-@keyframes ping{from{transform:scale(.6)}to{transform:scale(1.5)}}
-#strands .dt circle{stroke:#0b241f;stroke-width:2}
-#house{z-index:1;transform-origin:50% 50%;opacity:0}
-#tags{inset:0;z-index:4;pointer-events:none}
-.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 10px;border-radius:999px;background:#0b2420;box-shadow:0 0 0 1px #2c5d50;color:#fff;font-size:15px;font-weight:700;white-space:nowrap;opacity:0;line-height:1.2}
-.tag i{width:11px;height:11px;border-radius:50%;flex:none}
-#months{z-index:2;left:0;top:0;width:100%;height:20px;opacity:0;pointer-events:none}
-#months span{position:absolute;top:0;transform:translateX(-50%);font-size:13px;font-weight:700;color:#a9c7bc}
-#phone{z-index:2;opacity:0;width:300px;transform-origin:50% 0}
-.kiko{z-index:5;height:auto;opacity:0;pointer-events:none}
-#k1{opacity:1}
-#cue{left:50%;bottom:22px;transform:translateX(-50%);z-index:6;font-size:14px;color:#cfe2db;display:grid;justify-items:center;gap:8px}
-#cue i{display:block;width:2px;height:34px;background:linear-gradient(#f2c230,transparent);animation:drip 1.8s ease-in-out infinite}
+.cap.dk{color:#15211d}.cap.dk p{color:#3a4b44}.cap.dk p.note{color:#55655f}
+.cap .kick{display:inline-block;margin-bottom:12px;font-weight:700;font-size:15px;color:#f2c230}
+.cap.dk .kick{color:#1f4a3f}
+.cue{left:50%;bottom:84px;transform:translateX(-50%);z-index:9;font-size:14px;color:#cfe2db;display:grid;justify-items:center;gap:8px}
+.cue i{display:block;width:2px;height:34px;background:linear-gradient(#f2c230,transparent);animation:drip 1.8s ease-in-out infinite}
+.cue.dk{color:#3a4b44}
 @keyframes drip{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
-#ex{right:max(5vw,16px);bottom:18px;z-index:6;color:#a9c7bc;opacity:0}
 @media (max-width:979px){
   .cap{left:16px;right:16px;width:auto;top:80px;transform:translateY(var(--ty,0px))}
   .cap h1{font-size:clamp(34px,9vw,48px)}.cap h2{font-size:clamp(26px,7vw,34px)}
   .cap p{font-size:16px;margin-top:10px}.cap .ctas{margin-top:18px}.cap p.note{margin-top:10px;font-size:14px}
-  .tag{font-size:13px;padding:5px 10px 5px 8px;gap:6px}.tag i{width:9px;height:9px}
-  #cue{display:none}#ex{left:16px;right:auto;bottom:10px}#k2{display:none}
+  .cue{display:none}
 }
-/* No script: show the opening as a plain hero */
-html:not(.js) .scene{height:auto}html:not(.js) .pin{position:relative;height:auto;padding:110px 16px 60px}
-html:not(.js) .pin>*{position:static}html:not(.js) .cap{transform:none;width:auto;margin-bottom:24px}
-html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,html:not(.js) .kiko,html:not(.js) #cue,html:not(.js) .cap:not(.c0){display:none}
-</style>
-<section class="scene" id="how" aria-label="How MyFirstKey untangles home maintenance">
-  <div class="pin" id="pin">
-    <svg id="house" viewBox="0 0 480 450" aria-hidden="true">
-      <defs>
-        <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6f0fa"/><stop offset="1" stop-color="#86c3dc"/></linearGradient>
-        <linearGradient id="so" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b23"/><stop offset="1" stop-color="#071a15"/></linearGradient>
-        <linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8d7d"/><stop offset="1" stop-color="#456f61"/></linearGradient>
-        <linearGradient id="rr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#456f61"/><stop offset="1" stop-color="#355a4e"/></linearGradient>
-        <clipPath id="rc"><path d="M50 140L240 34l190 106z"/></clipPath>
-      </defs>
-      <rect x="0" y="332" width="480" height="118" fill="url(#so)"/>
-      <g fill="#123a30"><circle cx="30" cy="360" r="2"/><circle cx="440" cy="378" r="2"/><circle cx="20" cy="410" r="1.6"/><circle cx="460" cy="420" r="2"/><circle cx="52" cy="436" r="1.6"/><circle cx="430" cy="350" r="1.4"/></g>
-      <path d="M0 331h480" stroke="#5c9a6f" stroke-width="4"/>
-      <!-- chimney, then roof -->
-      <rect x="318" y="58" width="24" height="56" fill="#a5624d"/><rect x="314" y="52" width="32" height="9" rx="2" fill="#c27a62"/>
-      <path d="M50 140L240 34v106z" fill="url(#rl)"/><path d="M430 140L240 34v106z" fill="url(#rr)"/>
-      <g clip-path="url(#rc)" stroke="#2f5348" stroke-width="2" opacity=".55"><path d="M0 62h480M0 86h480M0 110h480M0 132h480"/><path d="M150 62v24M190 86v24M120 110v22M300 62v24M262 86v24M350 110v22M226 110v22M90 132v8M400 132v8"/></g>
-      <path d="M50 140L240 34l190 106" fill="none" stroke="#7fb09f" stroke-width="3" stroke-linejoin="round"/>
-      <!-- walls and floors -->
-      <rect x="72" y="138" width="336" height="300" fill="#b3c9bf"/>
-      <rect x="80" y="144" width="320" height="78" fill="#f5f9f7"/>
-      <rect x="80" y="232" width="320" height="92" fill="#edf3f0"/>
-      <rect x="80" y="336" width="320" height="92" fill="#dce8e2"/>
-      <g fill="#0f2c25" opacity=".06"><rect x="80" y="144" width="320" height="7"/><rect x="80" y="232" width="320" height="7"/><rect x="80" y="336" width="320" height="7"/></g>
-      <rect x="236" y="144" width="6" height="78" fill="#b3c9bf"/><rect x="262" y="232" width="6" height="58" fill="#b3c9bf"/>
-      <!-- gutters and downspout -->
-      <rect x="44" y="138" width="40" height="8" rx="3" fill="#e9f0ed"/><rect x="396" y="138" width="40" height="8" rx="3" fill="#e9f0ed"/>
-      <path d="M428 146v178q0 6 6 6h10" fill="none" stroke="#e9f0ed" stroke-width="6"/>
-      <!-- upstairs: bed, smoke alarm, windows -->
-      <rect x="110" y="160" width="56" height="42" rx="2" fill="#fff" stroke="#9fb6ac" stroke-width="2"/><rect x="113" y="163" width="50" height="36" fill="url(#gl)"/><path d="M138 163v36M113 181h50" stroke="#fff" stroke-width="3"/>
-      <rect x="92" y="200" width="120" height="16" rx="4" fill="#8fb4a6"/><rect x="92" y="194" width="34" height="12" rx="4" fill="#fff"/><rect x="92" y="214" width="120" height="8" fill="#6f978a"/>
-      <ellipse cx="200" cy="148" rx="11" ry="5" fill="#fff" stroke="#9fb6ac" stroke-width="1.5"/><circle cx="204" cy="149" r="1.8" fill="#ff5a4e"/>
-      <rect x="298" y="160" width="66" height="46" rx="2" fill="#fff" stroke="#9fb6ac" stroke-width="2"/><rect x="301" y="163" width="60" height="40" fill="url(#gl)"/><path d="M331 163v40M301 183h60" stroke="#fff" stroke-width="3"/>
-      <rect x="276" y="206" width="104" height="16" rx="3" fill="#c9d8d1"/>
-      <!-- main floor: kitchen and laundry -->
-      <rect x="104" y="246" width="64" height="34" rx="2" fill="#fff" stroke="#9fb6ac" stroke-width="2"/><rect x="107" y="249" width="58" height="28" fill="url(#gl)"/><path d="M136 249v28" stroke="#fff" stroke-width="3"/>
-      <rect x="90" y="292" width="140" height="32" fill="#c5d6ce"/><rect x="88" y="288" width="144" height="6" rx="2" fill="#8fb4a6"/><rect x="122" y="288" width="30" height="4" fill="#5f8577"/><path d="M137 288v-10h8" fill="none" stroke="#7d9b90" stroke-width="3" stroke-linecap="round"/>
-      <rect x="330" y="276" width="48" height="48" rx="5" fill="#fff" stroke="#9fb6ac" stroke-width="2"/><circle cx="354" cy="302" r="13" fill="#e3edf0" stroke="#9fb6ac" stroke-width="2"/><circle cx="340" cy="283" r="2" fill="#9fb6ac"/>
-      <path d="M378 284h30" stroke="#c9d6d0" stroke-width="8"/><rect x="408" y="277" width="14" height="15" rx="2" fill="#e9f0ed"/>
-      <!-- outdoor tap -->
-      <rect x="62" y="296" width="12" height="8" rx="2" fill="#d3dfda"/><path d="M62 300h-6v6" fill="none" stroke="#d3dfda" stroke-width="4" stroke-linecap="round"/><path d="M66 296v-5M62 291h8" stroke="#d3dfda" stroke-width="3" stroke-linecap="round"/>
-      <!-- AC unit -->
-      <rect x="426" y="326" width="54" height="5" fill="#7fa293"/><rect x="432" y="294" width="44" height="32" rx="4" fill="#eef3f1" stroke="#9fb6ac" stroke-width="2"/><circle cx="454" cy="310" r="10" fill="none" stroke="#9fb6ac" stroke-width="2"/><path d="M454 300v20M444 310h20" stroke="#9fb6ac" stroke-width="1.6"/>
-      <!-- basement: furnace, water heater, sump -->
-      <rect x="112" y="336" width="20" height="16" fill="#c4d3cc"/>
-      <rect x="96" y="350" width="52" height="78" rx="3" fill="#f6f9f8" stroke="#9fb6ac" stroke-width="2"/><path d="M104 364h36M104 372h36M104 380h36" stroke="#b7c9c1" stroke-width="2"/><rect x="108" y="398" width="28" height="18" rx="2" fill="#e6eeea"/><rect x="148" y="370" width="7" height="42" rx="1.5" fill="#f2c230"/>
-      <rect x="188" y="356" width="40" height="72" rx="12" fill="#f1f5f6" stroke="#9fb6ac" stroke-width="2"/><path d="M200 356v-14M216 356v-20" stroke="#b7c9c1" stroke-width="3"/><rect x="202" y="412" width="12" height="6" rx="1" fill="#ffb45a"/>
-      <rect x="318" y="428" width="34" height="22" fill="#0a1f19"/><rect x="327" y="431" width="16" height="15" rx="2" fill="#cdd9d4"/><path d="M335 431v-81h65" fill="none" stroke="#9fb6ac" stroke-width="4"/><path d="M408 350h12" stroke="#9fb6ac" stroke-width="4"/>
-      <rect x="80" y="428" width="320" height="10" fill="#a6bdb3"/>
-    </svg>
-    <svg id="strands" aria-hidden="true"></svg>
-    <div id="tags" aria-hidden="true"></div>
-    <div id="months" aria-hidden="true"></div>
+html:not(.js) #c-real{height:auto}html:not(.js) #c-real .cpin{position:relative;height:100svh}html:not(.js) #c-real .rs:not(:first-child),html:not(.js) #c-real .cap:not(.c0),html:not(.js) #c-real .cue{display:none}
 
-    <div class="phone" id="phone" aria-hidden="true">
-      <div class="scr">
+/* 4. Real life: a photo story */
+#c-real .cpin{background:#06140f}
+.rs{inset:0;opacity:0;overflow:hidden;visibility:hidden}
+.rs:first-of-type{opacity:1;visibility:visible}
+.rz{position:absolute;inset:0;will-change:transform}
+.rs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rshade{inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(6,20,15,.55) 0,rgba(6,20,15,0) 130px),linear-gradient(90deg,rgba(6,20,15,.84) 0%,rgba(6,20,15,.55) 34%,rgba(6,20,15,0) 60%)}
+.rscreen{position:absolute;overflow:hidden;background:#f4f6f2;color:#15211d;transform-origin:0 0;display:none;flex-direction:column;font-size:14px;line-height:1.35}
+#c-real .cap{width:min(38vw,580px)}
+#c-real{height:640vh}
+.rshade2{inset:0;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(270deg,rgba(6,20,15,.86) 0%,rgba(6,20,15,.5) 34%,rgba(6,20,15,0) 58%)}
+#c-real .cap.rt{left:auto;right:max(4vw,16px);width:min(27vw,420px)}
+.rscreen::before{content:"";position:absolute;top:10px;left:50%;width:86px;height:25px;margin-left:-43px;border-radius:20px;background:#121817;z-index:2}
+#c-real .cap .kick{color:#f2c230}
+@media (max-width:979px){
+  .rshade{background:linear-gradient(180deg,rgba(6,20,15,.6) 0,rgba(6,20,15,0) 110px),linear-gradient(0deg,rgba(6,20,15,.92) 0%,rgba(6,20,15,.6) 40%,rgba(6,20,15,0) 68%)}
+  #c-real{height:600vh}
+  #c-real .cap,#c-real .cap.rt{top:auto;bottom:88px;left:16px;right:16px;width:auto;transform:translateY(var(--ty,0px))}
+  #c-real .cap.mtop{top:76px;bottom:auto;background:rgba(6,20,15,.62);border-radius:18px;padding:14px 16px;left:10px;right:10px}
+  .rs[data-k=phone] .rz{bottom:33%}
+  .rshade2{display:none}
+  .rs[data-k=door] img{object-position:52% 50%}.rs[data-k=roof] img{object-position:64% 50%}.rs[data-k=alarm] img,.rs[data-k=tap] img{object-position:56% 50%}.rs[data-k=basement] img{object-position:62% 50%}
+}
+</style>
+
+<div id="how">
+<section class="cs on" id="c-real" data-c="real" aria-label="Opening: from your first key to the app">
+  <div class="cpin">
+    <div class="rs" data-k="keys"><div class="rz"><img src="photos/keys.webp" alt="A new homeowner is handed a house key with a yellow key tag on the front porch" decoding="async" fetchpriority="high"></div></div>
+    <div class="rs" data-k="door"><div class="rz"><img src="photos/door.webp" alt="A dark green front door open at dusk, with warm light inside" decoding="async"></div></div>
+    <div class="rs" data-k="roof"><div class="rz"><img src="photos/roof.webp" alt="An eavestrough full of fall leaves at the edge of a roof" decoding="async"></div></div>
+    <div class="rs" data-k="alarm"><div class="rz"><img src="photos/alarm.webp" alt="A finger presses the test button on a ceiling smoke alarm" decoding="async"></div></div>
+    <div class="rs" data-k="tap"><div class="rz"><img src="photos/tap.webp" alt="A frosty outdoor tap with the garden hose disconnected below" decoding="async"></div></div>
+    <div class="rs" data-k="basement"><div class="rz"><img src="photos/basement.webp" alt="Hands slide a new filter into a furnace in a basement" decoding="async"></div></div>
+    <div class="rs" data-k="phone"><div class="rz"><img src="photos/phone.webp" alt="A hand holds a phone showing the MyFirstKey app" decoding="async">
+      <div class="rscreen" aria-hidden="true">
         <div class="sbar"><span>9:41</span><span class="bat"></span></div>
         <div class="app">
           <p class="addr">12 Maple Ridge Cres</p>
           <div class="mscore"><span class="mring"><b>79</b></span><span><b>Good</b><small>Care score. Not an inspection.</small></span></div>
           <h4>Up next</h4>
-          <div class="card" data-k="furnace"><span class="ic" data-draw="furnace"></span><span><b>Change the furnace filter</b><small>Due this week</small></span><span class="done">Done</span></div>
-          <div class="card" data-k="smoke"><span class="ic" data-draw="smoke"></span><span><b>Test smoke and CO alarms</b><small>Due in 3 days</small></span><span class="done">Done</span></div>
-          <div class="card" data-k="taps"><span class="ic" data-draw="taps"></span><span><b>Shut off outdoor taps</b><small>Before the first frost</small></span><span class="done">Done</span></div>
-          <div class="more" id="more">Show 7 more</div>
+          <div class="card"><span class="ic" data-draw="furnace"></span><span><b>Change the furnace filter</b><small>Due this week</small></span><span class="done">Done</span></div>
+          <div class="card"><span class="ic" data-draw="smoke"></span><span><b>Test smoke and CO alarms</b><small>Due in 3 days</small></span><span class="done">Done</span></div>
+          <div class="card"><span class="ic" data-draw="taps"></span><span><b>Shut off outdoor taps</b><small>Before the first frost</small></span><span class="done">Done</span></div>
+          <div class="more">Show 7 more</div>
         </div>
-        <div class="tabs"><b>Home</b><span>Tasks</span><span>Records</span><span>Account</span></div>
       </div>
-    </div>
-
-    <img class="kiko" id="k1" src="kiko/hello.png" alt="">
-    <img class="kiko" id="k2" src="kiko/check.png" alt="">
-
+    </div></div>
+    <div class="rshade"></div><div class="rshade2"></div>
     <div class="cap c0">
-      <h1>A home comes with a lot of strings attached.</h1>
-      <p>Filters, gutters, alarms, taps. MyFirstKey untangles them into one plan for your home, then shows you the next few things to do.</p>
+      <h1>Your first key comes with a to-do list.</h1>
+      <p>Furnace filters, gutters, smoke alarms, warranty deadlines. MyFirstKey turns them into one plan for your home.</p>
       <div class="ctas"><a class="btn y" href="get.html">Get MyFirstKey</a><a class="btn o" href="#score">See what it does</a></div>
       <p class="note">Free for homeowners. Coming soon to iPhone and Android.</p>
     </div>
-    <div class="cap c1" aria-hidden="true"><h2>Every chore, tied to the thing it's for.</h2><p>Answer 8 quick questions. MyFirstKey suggests answers from your home's age and type, and you check each one.</p></div>
-    <div class="cap c2" aria-hidden="true"><h2>Set to Ontario's seasons.</h2><p>Dates follow your region's climate, like outdoor taps off before the first frost.</p></div>
-    <div class="cap c3" aria-hidden="true"><h2>Then just the next three things.</h2><p>Up next shows what matters most right now. Tap Done and the plan moves on.</p></div>
-    <div id="cue" aria-hidden="true">Scroll to untangle<i></i></div>
-    <p id="ex" class="sample">Example plan for a sample home.</p>
+    <div class="cap c1" aria-hidden="true"><h2>Behind every door, a list of jobs.</h2><p>Filters, gutters, alarms, the sump pump. Nobody hands you the schedule.</p></div>
+    <div class="cap c2" aria-hidden="true"><span class="kick">Roof, spring and fall</span><h2>Gutters full of leaves?</h2><p>Clean them in spring and fall, before the ice. MyFirstKey reminds you at the right time for your part of Ontario.</p></div>
+    <div class="cap c3" aria-hidden="true"><span class="kick">Upstairs, every month</span><h2>Press test on every alarm.</h2><p>A dead smoke alarm is the most common fire-safety gap. One press a month keeps you covered.</p></div>
+    <div class="cap c4" aria-hidden="true"><span class="kick">Outside, every fall</span><h2>Outdoor taps off before the frost.</h2><p>Water left in the pipe can freeze and burst it inside the wall. You get the reminder before the first frost where you live.</p></div>
+    <div class="cap c5 mtop" aria-hidden="true"><span class="kick">Basement, every 3 months</span><h2>A new furnace filter.</h2><p>Step-by-step guides show exactly how, for the type of filter you have.</p></div>
+    <div class="cap c6 rt" aria-hidden="true"><h2>One plan. Just the next three things.</h2><p>MyFirstKey turns all of it into a plan for your home, then shows what matters most right now.</p><div class="ctas"><a class="btn y" href="get.html">Get MyFirstKey</a></div><p class="note">Sample home.</p></div>
+    <div class="cue" aria-hidden="true">Scroll<i></i></div>
   </div>
 </section>
+
+
+
+
+
+
+</div>
+
 
 <style>
 /* Phone mock-ups: same look as the app */
@@ -317,7 +290,9 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
 .today small{color:#a9c7bc;font-weight:700;font-size:14px}
 .today h3{font-size:clamp(22px,2.4vw,30px);margin-top:6px;grid-column:1}
 .today p{color:#cfe2db;grid-column:1}
-.today img{grid-row:1/span 4;grid-column:2;width:clamp(96px,12vw,150px)}
+.today .kk{grid-row:2/span 4;grid-column:2;width:clamp(90px,11vw,140px)}
+.tph{grid-column:1/-1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-bottom:12px;display:block}
+.tph[hidden]{display:none}
 .today .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;grid-column:1}
 .today .btn{min-height:44px;font-size:15px;padding:0 18px}
 .streak{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
@@ -338,31 +313,30 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
       <p class="widgets">Your home screen can also show weather alerts, garbage and recycling day, rent and estimated savings. Pick the ones you want.</p>
     </div>
     <div class="today" aria-live="polite">
+      <img class="tph" id="tph" src="photos/laundry.webp" alt="" loading="lazy" decoding="async">
       <small>Today's check</small>
-      <h3 id="tq">Look under the kitchen sink for drips</h3>
-      <p id="tw">Slow leaks rot cabinets before you notice.</p>
+      <h3 id="tq">Check the dryer lint trap and vent hose</h3>
+      <p id="tw">Lint is the top cause of dryer fires.</p>
       <div class="row"><button class="btn y" type="button" id="tdone">Done</button><button class="btn o" type="button" id="tnext">Show another</button></div>
-      <img src="kiko/check.png" alt="Kiko giving a thumbs up">
+      <img class="kk" src="kiko/check.png" alt="Kiko giving a thumbs up">
     </div>
   </div>
 </section>
 
 <style>
 #records{background:var(--mist)}
-.pile{position:relative;height:clamp(420px,46vw,520px)}
-.folder{position:absolute;left:8%;right:8%;bottom:0;height:58%;border-radius:22px 22px 26px 26px;background:#1f4a3f}
-.folder::before{content:"";position:absolute;left:0;top:-26px;width:42%;height:40px;border-radius:16px 16px 0 0;background:#1f4a3f}
-.folder::after{content:"";position:absolute;inset:auto 0 0;height:34%;border-radius:20px 20px 26px 26px;background:#2a5e50;z-index:3}
-.folder span{position:absolute;left:22px;bottom:20px;z-index:4;color:#fff;font-weight:700}
-.doc{position:absolute;left:50%;top:0;width:min(78%,330px);margin-left:calc(min(78%,330px)/-2);display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -18px rgba(10,33,28,.45);z-index:2;will-change:transform}
+.pile{position:relative;height:clamp(470px,50vw,560px)}
+.pph{position:absolute;left:0;right:0;top:0;width:100%;height:56%;object-fit:cover;border-radius:24px;display:block}
+.doc{position:absolute;left:50%;top:0;width:min(82%,340px);margin-left:calc(min(82%,340px)/-2);display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -18px rgba(10,33,28,.5);z-index:2;will-change:transform}
 .doc .ic{width:40px;height:40px;color:var(--brand)}
 .doc b{display:block;line-height:1.25}.doc small{display:block;color:var(--muted);font-size:13px}
-.doc.hot{box-shadow:0 0 0 2px var(--alert),0 18px 40px -18px rgba(10,33,28,.45)}.doc.hot small{color:var(--alert);font-weight:700}
+.doc.hot{box-shadow:0 0 0 2px var(--alert),0 18px 40px -18px rgba(10,33,28,.5)}.doc.hot small{color:var(--alert);font-weight:700}
 </style>
 <section class="band" id="records">
   <div class="in split">
     <div>
       <h2>Every receipt, warranty and bill, in one place.</h2>
+      <p class="lede">Take a photo of a receipt or warranty card, and MyFirstKey keeps it with your home's records and reminds you before the warranty ends.</p>
       <ul class="checks">
         <li>Warranty deadlines show up in Up next before they pass.</li>
         <li>Bring in your bills with the Green Button file from your hydro or gas company.</li>
@@ -373,8 +347,8 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
       </ul>
     </div>
     <div>
-      <div class="pile" id="pile" aria-label="Sample records falling into a home folder">
-        <div class="folder"><span>12 Maple Ridge Cres</span></div>
+      <div class="pile" id="pile" aria-label="Sample records landing in your home's records">
+        <img class="pph" src="photos/receipt.webp" alt="Taking a photo of a dishwasher receipt and warranty card on a kitchen counter" loading="lazy" decoding="async">
       </div>
       <p class="sample" style="text-align:center;margin-top:12px">Sample records.</p>
     </div>
@@ -389,6 +363,8 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
 .tarion li:last-child::after{display:none}
 .tarion h3{font-size:22px;margin-bottom:6px}.tarion p{color:var(--muted)}
 @media (max-width:760px){.tarion{grid-template-columns:minmax(0,1fr)}.tarion li{padding:0 0 0 56px;min-height:40px}.tarion li::after{display:none}}
+.nbph{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 35%;border-radius:28px;margin-top:34px}
+@media (max-width:700px){.nbph{aspect-ratio:4/3;object-position:60% 40%}}
 .insp{margin-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;max-width:70ch;background:var(--mist);border-radius:20px;padding:18px 20px}
 .insp .ic{width:44px;height:44px;color:var(--brand)}
 </style>
@@ -396,6 +372,7 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
   <div class="in">
     <h2>Bought a new build?</h2>
     <p class="lede">Ontario's new-home warranty from Tarion has deadlines that are easy to miss. Add your possession date and MyFirstKey reminds you before each form closes.</p>
+    <img class="nbph" src="photos/walkthrough.webp" alt="A couple does a walk-through of their brand-new home with a clipboard" loading="lazy" decoding="async">
     <ol class="tarion">
       <li><h3>First year forms</h3><p>The early and year-end windows to report things that aren't right.</p></li>
       <li><h3>Second year</h3><p>Keep photos and notes ready for the second-year deadline.</p></li>
@@ -403,6 +380,20 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
     </ol>
     <div class="insp"><span class="ic" data-draw="doc"></span><p>A room-by-room inspection checklist, with photos, helps you spot things to report. It's a general guide, not an official Tarion form. Coverage and deadlines depend on your home, so always confirm in Tarion MyHome.</p></div>
   </div>
+</section>
+
+<style>
+.pband{position:relative;min-height:clamp(400px,64vh,700px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#0f2c25}
+.pband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,15,.88),rgba(6,20,15,.2) 55%,rgba(6,20,15,0))}
+.pband .in{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(32px,5vw,72px)}
+.pband h2{color:#fff;max-width:17ch}
+.pband p{color:#dfece7;max-width:46ch;margin-top:12px;font-size:clamp(17px,1.4vw,20px)}
+@media (max-width:700px){.pband img{object-position:66% 50%}}
+</style>
+<section class="pband" aria-label="A tenant sends a photo of a leak">
+  <img src="photos/leak.webp" alt="A tenant takes a photo of a leak under the kitchen sink" loading="lazy" decoding="async">
+  <div class="in"><h2>Something leaking? Your tenant sends a photo.</h2><p>You see it right away, reply, and send an entry notice for the repair, all in one place.</p></div>
 </section>
 
 <style>
@@ -423,7 +414,7 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
 .m.show{display:block}.m.on{opacity:1;transform:none}
 .m.them{background:#fff;border:1px solid #dce5dd;align-self:flex-start;border-bottom-left-radius:6px}
 .m.me{background:#1f4a3f;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-.m svg{display:block;width:100%;border-radius:12px;margin-top:6px}
+.m svg,.m img{display:block;width:100%;height:auto;border-radius:12px;margin-top:6px}
 .m.sys{align-self:stretch;max-width:none;background:#fff8dc;border:1px solid #f0dc95;color:#3b3000;border-radius:14px;font-size:12.5px}
 .m.sys b{display:block;font-size:13px}
 .m .pdf{display:flex;gap:10px;align-items:center}.m .pdf i{font-style:normal;background:#b3362b;color:#fff;font-weight:800;font-size:10px;border-radius:5px;padding:6px 5px}
@@ -455,7 +446,7 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
             <div class="chead"><span class="av">S</span><span><b>Sam, Unit 2</b><small>Your tenant</small></span></div>
             <div class="msgs" id="msgs">
               <div class="m them">Hi! The kitchen tap is dripping under the sink.
-                <svg viewBox="0 0 200 120" role="img" aria-label="Photo of a dripping pipe under a sink"><rect width="200" height="120" fill="#3b3a35"/><rect x="0" y="0" width="200" height="18" fill="#56544c"/><path d="M70 18v40q0 18 18 18h10q14 0 14-14v-10" fill="none" stroke="#c9c9c2" stroke-width="10"/><path d="M130 18v30" stroke="#c9c9c2" stroke-width="10"/><path d="M112 52h18" stroke="#c9c9c2" stroke-width="10"/><path d="M96 84q-5 9 0 13 5-4 0-13z" fill="#7cc8f0"/><ellipse cx="96" cy="112" rx="30" ry="5" fill="#5b8fa8" opacity=".7"/><rect x="0" y="104" width="200" height="16" fill="#2c2b27" opacity=".5"/></svg>
+                <img src="photos/leak-chat.webp" alt="Photo of a dripping pipe under a sink" width="600" height="435" loading="lazy" decoding="async">
               </div>
               <div class="m me">Thanks for the photo. I'll send a plumber Thursday morning.</div>
               <div class="m sys"><b>Entry notice: Thursday, 10 a.m. to 12 p.m.</b>Reason: fix the kitchen tap. Sent 2 days ahead.</div>
@@ -474,37 +465,52 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
 <style>
 #sos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
 @media (max-width:860px){#sos .wrap{grid-template-columns:minmax(0,1fr)}}
-.shut{background:var(--mist);border-radius:28px;padding:clamp(20px,3vw,30px);display:grid;gap:12px;position:relative}
-.shut h3{font-size:22px}
-.shut li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border-radius:16px;padding:12px 14px}
-.shut ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.shut .ic{width:44px;height:44px;color:var(--brand)}
+.shutph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
+.shut{background:var(--paper);border-radius:24px;padding:clamp(18px,2.6vw,26px);display:grid;gap:12px;margin:-64px 16px 0;position:relative;box-shadow:0 24px 50px -24px rgba(10,33,28,.45)}
+.shut h3{font-size:21px}
+.shut ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.shut li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--mist);border-radius:14px;padding:10px 12px}
+.shut .ic{width:40px;height:40px;color:var(--brand)}
 .shut b{display:block}.shut small{color:var(--muted);font-size:14px}
-.shut img{position:absolute;right:-10px;top:-70px;width:clamp(90px,10vw,130px);pointer-events:none}
-@media (max-width:600px){.shut img{top:-56px;width:84px;right:-4px}}
 .alert{margin-top:26px;background:var(--alert-soft);border-radius:20px;padding:18px 20px}
 .alert h3{color:var(--alert);font-size:21px;margin-bottom:6px}
+.storm{position:relative;margin-top:clamp(48px,7vw,96px);border-radius:28px;overflow:hidden;min-height:clamp(340px,44vw,560px);display:grid;align-items:end;justify-items:start}
+.storm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.walert{position:relative;margin:clamp(16px,3vw,36px);max-width:380px;background:rgba(255,255,255,.95);color:#15211d;border-radius:22px;padding:16px 18px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.walert small{display:block;font-size:13px;font-weight:700;color:#55655f}
+.walert b{display:block;font-size:19px;margin:2px 0 6px;color:#9a2f25}
+.walert p{font-size:15px;color:#37483f}
+.walert .sample{display:block;margin-top:8px;color:#55655f}
+@media (max-width:700px){.storm img{object-position:62% 50%}}
 </style>
 <section class="band" id="sos">
-  <div class="in wrap">
-    <div>
-      <h2>Ready for the bad day.</h2>
-      <p class="lede">Save where the main water shut-off, gas shut-off and electrical panel are, with a photo of each. Anyone in your home can find them fast, even without internet.</p>
-      <ul class="checks">
-        <li>Plain steps for home emergencies, saved on your phone so they work offline.</li>
-        <li>Environment Canada weather warnings for your area, with what to do about them.</li>
-      </ul>
-      <div class="alert"><h3>Smell gas, fire or a CO alarm?</h3><p>Get everyone out first. Then call 911, and your gas company, from outside. MyFirstKey helps you prepare. It doesn't replace 911.</p></div>
-    </div>
-    <div class="shut">
-      <img src="kiko/winter.png" alt="">
-      <h3>Shut-offs</h3>
-      <ul>
+  <div class="in">
+    <div class="wrap">
+      <div>
+        <h2>Ready for the bad day.</h2>
+        <p class="lede">Save where the main water shut-off, gas shut-off and electrical panel are, with a photo of each. Anyone in your home can find them fast, even without internet.</p>
+        <ul class="checks">
+          <li>Plain steps for home emergencies, saved on your phone so they work offline.</li>
+          <li>Environment Canada weather warnings for your area, with what to do about them.</li>
+        </ul>
+        <div class="alert"><h3>Smell gas, fire or a CO alarm?</h3><p>Get everyone out first. Then call 911, and your gas company, from outside. MyFirstKey helps you prepare. It doesn't replace 911.</p></div>
+      </div>
+      <div>
+        <img class="shutph" src="photos/shutoff.webp" alt="A hand turns the red handle of the main water shut-off valve beside the water meter" loading="lazy" decoding="async">
+        <div class="shut">
+          <h3>Shut-offs</h3>
+          <ul>
         <li><span class="ic" data-draw="valve"></span><span><b>Main water</b><small>Basement, front wall, beside the furnace</small></span></li>
         <li><span class="ic" data-draw="gauge"></span><span><b>Gas</b><small>Outside, at the meter on the right side</small></span></li>
         <li><span class="ic" data-draw="panel"></span><span><b>Electrical panel</b><small>Basement, laundry room</small></span></li>
       </ul>
-      <p class="sample">Sample home.</p>
+          <p class="sample">Sample home.</p>
+        </div>
+      </div>
+    </div>
+    <div class="storm">
+      <img src="photos/storm.webp" alt="Freezing rain and ice on the trees outside a living room window at dusk" loading="lazy" decoding="async">
+      <div class="walert"><small>Weather alert for your area</small><b>Freezing rain warning</b><p>Keep downspouts clear, salt the steps, and charge your phone in case the power goes out.</p><span class="sample">Sample alert.</span></div>
     </div>
   </div>
 </section>
@@ -534,41 +540,117 @@ html:not(.js) #house{opacity:1;max-width:520px;width:100%}html:not(.js) #phone,h
 </section>
 
 <style>
-.soon{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
-.soon li{padding:22px 24px 6px 0;display:grid;gap:8px;align-content:start}
-.soon .ic{width:46px;height:46px;color:var(--brand)}
-.soon h3{font-size:22px}.soon p{color:var(--muted)}
-@media (max-width:900px){.soon{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.soon{grid-template-columns:minmax(0,1fr)}}
-.trade{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:18px}
-.trade b{background:var(--tag);color:var(--tag-ink);border-radius:8px;padding:2px 10px}
+.nxt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:48px}
+.nxt.flip{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.nxt.flip .vis{order:2}
+@media (max-width:860px){.nxt,.nxt.flip{grid-template-columns:minmax(0,1fr)}.nxt.flip .vis{order:0}}
+.vis{position:relative}
+.vis>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
+.tag2{display:inline-block;font-size:14px;font-weight:700;color:var(--tag-ink);background:var(--tag);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.nxt h3{font-size:clamp(26px,2.8vw,38px)}
+.nxt .lede{margin-top:12px}
+.flow{list-style:none;margin:24px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flow li{position:relative;padding-top:30px;font-size:14px;font-weight:700;color:var(--muted)}
+.flow li::before{content:"";position:absolute;top:8px;left:0;right:0;height:6px;border-radius:3px;background:var(--soft)}
+.flow li::after{content:"";position:absolute;top:3px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px var(--soft)}
+.flow li.on{color:var(--ink)}.flow li.on::before{background:var(--brand)}.flow li.on::after{box-shadow:inset 0 0 0 4px var(--brand)}
+.jobcard{position:absolute;right:clamp(10px,3vw,28px);bottom:-26px;width:min(78%,300px);background:var(--paper);color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:0 24px 50px -20px rgba(10,33,28,.5)}
+.jobcard small{display:block;color:var(--muted);font-size:13px}
+.jobcard b{display:block;margin:2px 0 8px}
+.jobcard .eta{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--brand);font-size:15px}
+.jobcard .eta i{width:10px;height:10px;border-radius:50%;background:#2f8a6d}
+.coupon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--deep);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--paper)}
+.coupon::before{left:-18px}.coupon::after{right:-18px}
+.coupon small{color:#a9c7bc;font-weight:700;font-size:14px;grid-column:1}
+.coupon b{font-size:clamp(22px,2.4vw,30px);line-height:1.15;grid-column:1}
+.coupon .pct{grid-row:1/span 3;grid-column:2;font:800 clamp(40px,5vw,64px)/1 system-ui,-apple-system,sans-serif;color:var(--tag)}
+.coupon .code{grid-column:1/-1;margin-top:14px;border:2px dashed #3f6a5d;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;letter-spacing:.06em;font-size:20px}
+.coupon .code span{font-size:13px;font-weight:700;letter-spacing:0;color:#a9c7bc}
+.more3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(56px,7vw,88px)}
+@media (max-width:760px){.more3{grid-template-columns:minmax(0,1fr)}}
+.more3>div{background:var(--mist);border-radius:24px;padding:22px 24px;display:grid;gap:8px;align-content:start}
+.more3 .ic{width:44px;height:44px;color:var(--brand)}
+.more3 h3{font-size:22px}.more3 p{color:var(--muted)}
+.join{margin-top:20px;background:var(--deep);color:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media (max-width:760px){.join{grid-template-columns:minmax(0,1fr)}}
+.join h3{font-size:clamp(26px,2.8vw,38px);color:#fff;grid-column:1/-1}
+.join h4{font-size:19px;color:var(--tag);margin-bottom:8px}
+.join p{color:#cfe2db}
+.join .jhow{grid-column:1/-1;font-size:17px;color:#fff;margin:0}.join .jhow b{color:var(--tag)}
 </style>
 <section class="band" id="soon">
   <div class="in">
-    <h2>Coming next.</h2>
-    <p class="lede">These are built and switched off until launch partners are ready.</p>
-    <ul class="soon">
-      <li><span class="ic" data-draw="wrench"></span><h3>Book local pros</h3><p>Licensed, insured pros near you, booked in the app. We check licence details before a pro is listed.</p></li>
-      <li><span class="ic" data-draw="tagi"></span><h3>Store deals</h3><p>Deals from local stores on things your home needs, with coupon codes you use in store.</p></li>
-      <li><span class="ic" data-draw="group"></span><h3>Neighbour group deals</h3><p>Homes near each other team up for the same job at a group price.</p></li>
-      <li><span class="ic" data-draw="ask"></span><h3>Ask Kiko</h3><p>Describe a problem or add a photo, and get do-it-yourself steps or the right trade.</p></li>
-    </ul>
-    <p class="trade"><b>Run a trade or a store?</b>Sign up now in the app under Account, then For pros and stores.</p>
+    <h2>Coming next: local pros and store deals.</h2>
+    <p class="lede">Already built into the app, and switched on as soon as our first pros and stores are ready.</p>
+    <div class="nxt">
+      <div class="vis">
+        <img src="photos/pro.webp" alt="A technician checks a furnace in a basement" loading="lazy" decoding="async">
+        <div class="jobcard" aria-hidden="true"><small>Furnace tune-up</small><b>Your pro is on the way</b><span class="eta"><i></i>Arriving in about 20 min</span></div>
+      </div>
+      <div>
+        <span class="tag2">Coming soon</span>
+        <h3>Book a local pro in a few taps.</h3>
+        <p class="lede">Licensed, insured pros near you, booked right from the job that needs doing.</p>
+        <ol class="flow" aria-label="How a booking goes"><li class="on">Requested</li><li class="on">Confirmed</li><li class="on">On the way</li><li>Done</li></ol>
+        <ul class="checks">
+          <li>We check each pro's licence and insurance before they're listed.</li>
+          <li>Say what's wrong, then pick "as soon as possible" or a time that suits you. The pro confirms or suggests another time.</li>
+          <li>See when they're on the way, then get the invoice, with HST, right in the app.</li>
+          <li>Landlords can book straight from a tenant's repair request. When the job is done, the request is marked fixed.</li>
+          <li>Your address goes only to the pro you book.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nxt flip">
+      <div class="vis">
+        <div class="coupon" aria-hidden="true">
+          <small>Local hardware store</small>
+          <b>Furnace filters, 3-pack</b>
+          <small>Ends January 31</small>
+          <span class="pct">20% off</span>
+          <div class="code">MFK-7Q4K<span>Show this code at the store</span></div>
+        </div>
+        <p class="sample" style="margin-top:10px">Sample deal.</p>
+      </div>
+      <div>
+        <span class="tag2">Coming soon</span>
+        <h3>Deals on what your home needs.</h3>
+        <p class="lede">Local stores post deals on things homes need, like furnace filters, caulking and water softener salt.</p>
+        <ul class="checks">
+          <li>Tap Get coupon for a code, then show it at the store.</li>
+          <li>Every deal shows when it ends.</li>
+          <li>Stores never see your name or address.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="more3">
+      <div><span class="ic" data-draw="group"></span><h3>Neighbour group jobs</h3><p>Homes on the same street team up for the same job, like gutter cleaning, so one local pro can do them all in one trip.</p></div>
+      <div><span class="ic" data-draw="ask"></span><h3>Ask Kiko</h3><p>Describe a problem or add a photo, and get do-it-yourself steps or the right trade.</p></div>
+    </div>
+    <div class="join">
+      <h3>Run a trade or a store? Join now.</h3>
+      <div><h4>For pros</h4><p>Get bookings from homeowners and landlords nearby. Add your licence, like TSSA G2, 306A or 309A, and the towns you serve. Then confirm jobs, share when you're on the way and send invoices from your phone.</p></div>
+      <div><h4>For stores</h4><p>Post deals for your area with an end date, and see how many coupon codes were used.</p></div>
+      <p class="jhow">Sign up in the app under <b>Account, then For pros and stores</b>. Listings go live when bookings open, after we check your details.</p>
+    </div>
   </div>
 </section>
 
 <style>
-#free{background:var(--deep);color:#fff;text-align:center;overflow:hidden}
-#free .in{display:grid;justify-items:center;gap:18px}
-#free img{width:clamp(150px,18vw,230px)}
+#free{position:relative;color:#fff;overflow:hidden;min-height:clamp(540px,82vh,860px);display:grid;align-items:end;background:#0f2c25;padding:0}
+#free>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#free::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,15,.92) 0%,rgba(6,20,15,.55) 42%,rgba(6,20,15,0) 72%)}
+#free .in{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(40px,6vw,88px);display:grid;justify-items:start;gap:14px}
 #free h2{color:#fff;font-size:clamp(40px,6vw,80px)}
-#free p{color:#cfe2db;max-width:52ch;font-size:clamp(17px,1.4vw,20px)}
-#free .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+#free p{color:#e2eee9;max-width:52ch;font-size:clamp(17px,1.4vw,20px)}
+#free .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 #free .mail{font-size:16px}#free .mail a{color:#f2c230}
+@media (max-width:700px){#free>img{object-position:56% 40%}}
 </style>
 <section class="band" id="free">
+  <img src="photos/couple.webp" alt="A couple relaxes with coffee on the front steps of their new home" loading="lazy" decoding="async">
   <div class="in">
-    <img src="kiko/party.png" alt="Kiko jumping with joy">
     <h2>Free for your home.</h2>
     <p>MyFirstKey is free for one home. Tenants join free with their landlord's code. Plans for landlords with more homes are coming, and you'll always see the price before you pay.</p>
     <div class="ctas"><a class="btn y" href="get.html">Get MyFirstKey</a></div>
@@ -642,184 +724,58 @@ const D={
 const draw=el=>{const d=D[el.dataset.draw];if(d)el.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+d+'</svg>';};
 $$('[data-draw]').forEach(draw);
 
-/* ---------- The untangle ---------- */
-const CH=[
-  {k:'smoke',n:'Smoke alarms',c:'#ff8a6b',t:[200,148],s:0,m:[0,1,2,3,4,5,6,7,8,9,10,11]},
-  {k:'furnace',n:'Furnace filter',c:'#f2c230',t:[152,391],s:0,m:[0,3,6,9]},
-  {k:'gutters',n:'Gutters',c:'#7fd1ff',t:[60,142],s:0,m:[4,10]},
-  {k:'taps',n:'Outdoor taps',c:'#8fe3c0',t:[62,300],s:0,m:[3,9]},
-  {k:'heater',n:'Water heater',c:'#ff9ec7',t:[228,392],s:0,m:[6]},
-  {k:'roof',n:'Roof',c:'#b9a4ff',t:[330,92],s:1,m:[4]},
-  {k:'windows',n:'Window caulk',c:'#ffc07a',t:[364,206],s:1,m:[7]},
-  {k:'dryer',n:'Dryer vent',c:'#b8e06a',t:[415,284],s:1,m:[5,11]},
-  {k:'ac',n:'AC unit',c:'#8fb4ff',t:[454,310],s:1,m:[4]},
-  {k:'sump',n:'Sump pump',c:'#eef3ef',t:[335,438],s:1,m:[2,5,8,11]}
-];
-const ROW=['smoke','furnace','sump','gutters','taps','dryer','ac','roof','heater','windows'];
-const TOP=['furnace','smoke','taps'];
-const byK=Object.fromEntries(CH.map(c=>[c.k,c]));
-ROW.forEach((k,i)=>{byK[k].row=i;});
-const scene=$('#how'),pin=$('#pin'),svg=$('#strands'),house=$('#house'),tagsBox=$('#tags'),monthsBox=$('#months'),phone=$('#phone'),k1=$('#k1'),k2=$('#k2'),cue=$('#cue'),ex=$('#ex'),hdr=$('#hdr');
-const caps=$$('.cap',pin);
-const N=34;
-const G={sh:mk('g',{class:'sh'}),bd:mk('g',{class:'bd'}),hi:mk('g',{class:'hi'}),rg:mk('g',{class:'rg'}),dt:mk('g',{class:'dt'})};
-svg.append(G.sh,G.bd,G.hi,G.rg,G.dt);
-CH.forEach((c,i)=>{
-  c.i=i;
-  c.el=document.createElement('div');c.el.className='tag';
-  const dot=document.createElement('i');dot.style.background=c.c;c.el.append(dot,document.createTextNode(c.n));
-  tagsBox.append(c.el);
-  c.pSh=mk('path');c.pBd=mk('path',{stroke:c.c});c.pHi=mk('path');
-  G.sh.append(c.pSh);G.bd.append(c.pBd);G.hi.append(c.pHi);
-  c.ring=mk('circle',{r:11,stroke:c.c});G.rg.append(c.ring);
-  c.dots=c.m.map(mo=>{const d=mk('circle',{fill:c.c,r:0});d.mo=mo;G.dt.append(d);return d;});
-});
-'JFMAMJJASOND'.split('').forEach(ch=>{const s=document.createElement('span');s.textContent=ch;monthsBox.append(s);});
-const monthEls=[...monthsBox.children];
-
-function rand(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function cubic(p0,p1,p2,p3,t){const u=1-t;return[u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]];}
-function line(a,b){return Array.from({length:N},(_,j)=>[lerp(a[0],b[0],j/(N-1)),lerp(a[1],b[1],j/(N-1))]);}
-function pathD(P){
-  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
-  for(let i=0;i<P.length-1;i++){
-    const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
-    d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
-  }
-  return d;
-}
-function offIn(el,root){let x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}return[x,y];}
-
-let L=null;
-function layout(){
-  const W=pin.clientWidth,H=pin.clientHeight,wide=W>=980;
-  const sw=wide?7:4.6;
-  G.bd.setAttribute('stroke-width',sw);G.sh.setAttribute('stroke-width',sw+3.5);G.hi.setAttribute('stroke-width',Math.max(1.4,sw*.28));
-  G.sh.setAttribute('transform','translate(1.5 2.5)');G.hi.setAttribute('transform','translate('+(-sw*.1)+' '+(-sw*.2)+')');
-  const bottom=el=>el.offsetTop+el.offsetHeight;
-  let VA,VB;
-  if(wide){VA={x:W*.43,y:76,w:W*.54,h:H-120};VB=VA;}
-  else{const a=bottom(caps[0])+10;VA={x:16,y:a,w:W-32,h:Math.max(140,H-a-20)};const b=Math.max(bottom(caps[1]),bottom(caps[2]),bottom(caps[3]))+16;VB={x:16,y:b,w:W-32,h:H-b-28};}
-  /* A: the knot */
-  const cx=VA.x+VA.w*.5,cy=VA.y+VA.h*.5,R=Math.min(VA.w,VA.h)*(wide?.34:.4);
-  CH.forEach(c=>{
-    const r=rand(c.i*977+31);const a1=1+c.i%3,b1=2+(c.i+1)%3;const f=[r(),r(),r(),r(),r(),r()].map(v=>v*6.283);
-    const e0=c.i/CH.length*6.283+r()*.5,e1=e0+2.3+r()*1.2;
-    c.A=Array.from({length:N},(_,j)=>{
-      const t=j/(N-1),u=t*6.283;
-      let x=.6*Math.sin(a1*u+f[0])+.3*Math.sin((a1+2)*u+f[1])+.1*Math.sin(5*u+f[2]);
-      let y=.6*Math.cos(b1*u+f[3])+.3*Math.cos((b1+1)*u+f[4])+.1*Math.cos(4*u+f[5]);
-      const w0=clamp(1-t/.14)**2,w1=clamp((t-.86)/.14)**2;
-      x=lerp(lerp(x,Math.cos(e0)*1.32,w0),Math.cos(e1)*1.22,w1);
-      y=lerp(lerp(y,Math.sin(e0)*1.32,w0),Math.sin(e1)*1.22,w1);
-      return[cx+x*R,cy+y*R*.88];
-    });
-  });
-  /* B: leader lines to the house */
-  CH.forEach(c=>{c.tw=c.el.offsetWidth;c.th=c.el.offsetHeight;});
-  const maxTW=Math.max(...CH.map(c=>c.tw));
-  let hx,hy,hw,hh;
-  if(wide){
-    const gap=28;
-    hw=Math.min(VB.w-2*(maxTW+gap),(VB.h-10)*480/450,620);hh=hw*450/480;
-    hx=VB.x+(VB.w-hw)/2;hy=VB.y+(VB.h-hh)/2;
-    const fr=[.12,.31,.5,.69,.88];
-    [0,1].forEach(side=>CH.filter(c=>c.s===side).sort((a,b)=>a.t[1]-b.t[1]).forEach((c,j)=>{
-      c.TB=[side?hx+hw+gap:hx-gap-c.tw,hy+hh*fr[j]-c.th/2];
-    }));
-  }else{
-    const rowH=Math.max(...CH.map(c=>c.th))+9,gridH=rowH*5;
-    hw=Math.min(VB.w,440);hh=hw*450/480;
-    const avail=VB.h-gridH-18;if(hh>avail){hh=Math.max(avail,110);hw=hh*480/450;}
-    hx=VB.x+(VB.w-hw)/2;hy=VB.y;
-    const gy=hy+hh+18,colW=(VB.w-10)/2;
-    [0,1].forEach(side=>CH.filter(c=>c.s===side).sort((a,b)=>a.t[1]-b.t[1]).forEach((c,j)=>{
-      c.TB=[VB.x+side*(colW+10)+(colW-c.tw)/2,gy+j*rowH];
-    }));
-  }
-  house.style.cssText='left:'+hx+'px;top:'+hy+'px;width:'+hw+'px;height:'+hh+'px';
-  const sc=hw/480;
-  CH.forEach(c=>{
-    const T=[hx+c.t[0]*sc,hy+c.t[1]*sc];c.T=T;
-    const A=[c.TB[0]+c.tw/2,c.TB[1]+c.th/2];
-    let p1,p2;
-    if(wide){const dx=T[0]-A[0];p1=[A[0]+dx*.5,A[1]];p2=[T[0]-dx*.32,T[1]];}
-    else{const dy=T[1]-A[1];p1=[A[0],A[1]+dy*.5];p2=[T[0],T[1]-dy*.35];}
-    c.B=Array.from({length:N},(_,j)=>cubic(A,p1,p2,T,j/(N-1)));
-  });
-  /* C: the year plan */
-  const top=VB.y+30,rowH=Math.min(wide?54:44,(VB.h-34)/10);
-  const x0=VB.x+maxTW+16,x1=VB.x+VB.w-8,mw=(x1-x0)/12;
-  const mx=Array.from({length:12},(_,m)=>x0+mw*(m+.5));
-  CH.forEach(c=>{
-    const y=top+c.row*rowH+rowH/2;c.cy=y;
-    c.TC=[VB.x,y-c.th/2];
-    c.C=line([VB.x+c.tw/2,y],[x1,y]);
-  });
-  monthsBox.style.top=(top-22)+'px';
-  monthEls.forEach((s,m)=>{s.style.left=mx[m]+'px';});
-  /* D: into the phone */
-  const pw=wide?300:290,ph=wide?620:600;
-  const pk=Math.min(1,(wide?H-130:VB.h)/ph,(wide?VB.w:W-40)/pw);
-  const pcx=wide?VB.x+VB.w/2:W/2,py=wide?(H-ph*pk)/2+18:VB.y;
-  phone.style.cssText='left:'+(pcx-pw/2)+'px;top:'+py+'px;width:'+pw+'px;height:'+ph+'px';
-  const at=(ox,oy)=>[pcx+(ox-pw/2)*pk,py+oy*pk];
-  TOP.forEach(k=>{const card=$('[data-k="'+k+'"]',phone);const o=offIn(card,phone);byK[k].D=line(at(o[0]+9,o[1]+14),at(o[0]+9,o[1]+card.offsetHeight-14));});
-  const more=$('#more');const mo=offIn(more,phone);const mc=at(mo[0]+more.offsetWidth/2,mo[1]+more.offsetHeight/2);
-  CH.filter(c=>!TOP.includes(c.k)).forEach(c=>{c.D=line([mc[0]-14*pk,mc[1]],[mc[0]+14*pk,mc[1]]);});
-  const px=pcx-pw*pk/2,phs=ph*pk;
-  /* Kiko */
-  if(wide){
-    const kh=Math.min(R*1.05,250);k1.style.cssText='left:'+Math.min(cx+R*.6,W-kh*.96-20)+'px;top:'+(cy+R*.22)+'px;height:'+kh+'px;width:auto';
-    k2.style.cssText='left:'+(px-190)+'px;top:'+(py+phs-210)+'px;height:210px;width:auto';
-  }else{
-    const kh=Math.min(130,VA.h*.55);k1.style.cssText='left:'+(W-16-kh*.96)+'px;top:'+(VA.y+VA.h-kh)+'px;height:'+kh+'px;width:auto';
-    k2.style.cssText='display:none';
-  }
-  CH.forEach(c=>c.ring.setAttribute('r',Math.max(5,Math.min(11,13*sc)).toFixed(1)));
-  L={W,H,wide,mx,pk};
-}
-
-function sceneP(){const r=scene.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-pin.clientHeight));}
+/* ---------- Openings ---------- */
+const hdr=$('#hdr');
 const fade=(p,a,b,c,d)=>clamp((p-a)/(b-a))*(c===undefined?1:1-clamp((p-c)/(d-c)));
-function render(p,time){
-  if(!L)return;
-  if(RM.matches)p=p<.22?0:p<.55?.4:p<.8?.67:.96;
-  const wob=RM.matches?0:1-clamp(p/.1);
-  CH.forEach(c=>{
-    const qa=clamp((p-.07-c.i*.013)/.18);
-    const qb=ease(clamp((p-.44-c.row*.01)/.15));
-    const ti=TOP.indexOf(c.k);
-    const qc=ease(clamp((p-.7-(ti>=0?ti:3+c.i%4)*.012)/.12));
-    const P=new Array(N);
-    for(let j=0;j<N;j++){
-      const t=j/(N-1),e=ease(clamp(qa*1.5-t*.5));
-      let x=lerp(c.A[j][0],c.B[j][0],e),y=lerp(c.A[j][1],c.B[j][1],e);
-      if(wob>0){x+=Math.sin(time*.0011+c.i*1.7+t*9)*3.4*wob*(1-e);y+=Math.cos(time*.0013+c.i*2.3+t*7)*3.4*wob*(1-e);}
-      x=lerp(x,c.C[j][0],qb);y=lerp(y,c.C[j][1],qb);
-      x=lerp(x,c.D[j][0],qc);y=lerp(y,c.D[j][1],qc);
-      P[j]=[x,y];
-    }
-    const d=pathD(P);
-    c.pSh.setAttribute('d',d);c.pBd.setAttribute('d',d);c.pHi.setAttribute('d',d);
-    const op=ti>=0?1:1-clamp((p-.79)/.06);
-    c.pBd.style.opacity=op;c.pSh.style.opacity=op*.42;c.pHi.style.opacity=op*.32*(1-qc*.6);
-    c.ring.setAttribute('cx',c.T[0].toFixed(1));c.ring.setAttribute('cy',c.T[1].toFixed(1));
-    c.ring.style.opacity=clamp((qa-.86)/.14)*(1-clamp((p-.41)/.04));
-    c.dots.forEach(dt=>{const s=fade(p,.53+c.row*.012+dt.mo*.004,.56+c.row*.012+dt.mo*.004,.7,.73);dt.setAttribute('cx',L.mx[dt.mo].toFixed(1));dt.setAttribute('cy',c.cy.toFixed(1));dt.setAttribute('r',((L.wide?6.5:4.4)*s).toFixed(2));});
-    const tx=lerp(c.TB[0],c.TC[0],qb),ty=lerp(c.TB[1],c.TC[1],qb);
-    c.el.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px)';
-    c.el.style.opacity=fade(p,.2+c.i*.008,.3+c.i*.008,.7,.75);
-  });
-  const ho=fade(p,.12,.26,.44,.52);house.style.opacity=ho;house.style.transform='scale('+lerp(.93,1,ease(clamp((p-.12)/.14)))+')';
-  const co=[fade(p,-1,0,.035,.1),fade(p,.13,.19,.41,.46),fade(p,.47,.53,.68,.72),fade(p,.75,.81)];
-  caps.forEach((el,i)=>{el.style.opacity=co[i];el.style.setProperty('--ty',((1-co[i])*(i===0&&p>.04?-24:18)).toFixed(1)+'px');el.style.visibility=co[i]<.02?'hidden':'visible';});
-  monthsBox.style.opacity=fade(p,.47,.53,.7,.74);
-  const po=ease(clamp((p-.73)/.1));phone.style.opacity=po;phone.style.transform='translateY('+((1-po)*44).toFixed(1)+'px) scale('+(L.pk*lerp(.93,1,po)).toFixed(3)+')';
-  k1.style.opacity=1-clamp((p-.025)/.06);k1.style.transform='translateY('+(clamp((p-.025)/.06)*30).toFixed(1)+'px)';
-  k2.style.opacity=fade(p,.83,.9);k2.style.transform='translateY('+((1-fade(p,.83,.9))*30).toFixed(1)+'px)';
-  cue.style.opacity=1-clamp(p/.03);ex.style.opacity=fade(p,.5,.55);
+const setCaps=(caps,ops)=>caps.forEach((el,i)=>{const o=ops[i]||0;el.style.opacity=o;el.style.setProperty('--ty',((1-o)*18).toFixed(1)+'px');el.style.visibility=o<.02?'hidden':'visible';});
+const capBottom=c=>c.offsetTop+c.offsetHeight;
+const SC={};
+
+/* 4. Real life: from your first key to the app, in photos */
+{
+  const el=$('#c-real'),pin=$('.cpin',el),scenes=$$('.rs',el),zs=$$('.rs .rz',el),caps=$$('.cap',el),cue=$('.cue',el),scr=$('.rscreen',el),pbox=$('.rs[data-k="phone"] .rz',el),sh1=$('.rshade',el),sh2=$('.rshade2',el);
+  /* Where the green screen sits in photos/phone.webp, in image pixels (measured). */
+  const GREEN={iw:1536,ih:1024,x:602,y:131,w:349,h:746,r:42};
+  const IN=[[-1,0],[.12,.17],[.27,.32],[.41,.46],[.55,.6],[.68,.73],[.81,.86]];
+  const ZOOM=[[1,1.1,'50% 45%'],[1,1.22,'52% 55%'],[1.03,1.14,'60% 62%'],[1.02,1.12,'55% 30%'],[1.03,1.13,'55% 35%'],[1.03,1.12,'60% 65%'],[1.12,1,'50% 50%']];
+  const CAPS=[[-1,0,.09,.12],[.16,.2,.26,.29],[.31,.35,.4,.43],[.45,.49,.54,.57],[.59,.63,.67,.7],[.72,.76,.8,.83],[.87,.91]];
+  let G=null;
+  function layout(){
+    const W=pbox.clientWidth,H=pbox.clientHeight;
+    zs.forEach((z,i)=>{z.style.transformOrigin=ZOOM[i][2];});
+    const s=Math.max(W/GREEN.iw,H/GREEN.ih),ox=(W-GREEN.iw*s)/2,oy=(H-GREEN.ih*s)/2,k=GREEN.w*s/300;
+    scr.style.cssText='display:flex;left:'+(ox+GREEN.x*s).toFixed(1)+'px;top:'+(oy+GREEN.y*s).toFixed(1)+'px;width:300px;height:'+(300*GREEN.h/GREEN.w).toFixed(1)+'px;transform:scale('+k.toFixed(4)+');border-radius:'+(GREEN.r*300/GREEN.w).toFixed(1)+'px';
+    G={W,H};
+  }
+  function render(p){
+    if(!G)return;
+    const rm=RM.matches;if(rm)p=[0,.22,.37,.51,.65,.78,.93].reduce((a,v)=>Math.abs(v-p)<Math.abs(a-p)?v:a);
+    scenes.forEach((sc,i)=>{
+      const o=i?clamp((p-IN[i][0])/(IN[i][1]-IN[i][0])):1,next=IN[i+1],gone=next&&p>=next[1];
+      sc.style.opacity=o;sc.style.visibility=o<.01||gone?'hidden':'visible';
+      const a=Math.max(0,IN[i][0]),b=next?next[1]:1,q=rm?.5:clamp((p-a)/(b-a)),z=ZOOM[i];
+      zs[i].style.transform='scale('+lerp(z[0],z[1],ease(q)).toFixed(4)+')';
+    });
+    const last=clamp((p-IN[6][0])/(IN[6][1]-IN[6][0]));
+    sh1.style.opacity=1-.75*last;sh2.style.opacity=last;
+    setCaps(caps,CAPS.map(w=>w.length>2?fade(p,w[0],w[1],w[2],w[3]):fade(p,w[0],w[1])));
+    cue.style.opacity=1-clamp(p/.03);
+  }
+  SC.real={el,pin,layout,render,idle:false,light:()=>false};
 }
+
+let cur='real';
+const pickers=$$('.pickc button');
+function setConcept(c,first){
+  if(!SC[c])return;
+  cur=c;
+  $$('.cs').forEach(s=>s.classList.toggle('on',s.dataset.c===c));
+  pickers.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));
+  if(!first)scrollTo(0,0);
+  SC[c].layout();kick();
+  if(!first){try{history.replaceState(null,'','#'+c);}catch(e){}}
+}
+pickers.forEach(b=>b.addEventListener('click',()=>setConcept(b.dataset.c)));
 
 /* ---------- Scroll-linked bits further down ---------- */
 const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>-50&&r.top<innerHeight+50;};
@@ -850,7 +806,7 @@ function pileUpd(){
   docEls.forEach((el,i)=>{
     const e=ease(clamp(q*1.6-i*.15));const s=SCAT[i],w=pile.clientWidth;
     const sx=s[0]*Math.min(1,w/520),sy=s[1]*H/520;
-    const fx=(i-2)*4,fy=H*.2+i*Math.min(52,H*.1);
+    const fx=(i-2)*4,fy=H*.46+i*Math.min(42,H*.08);
     el.style.transform='translate('+lerp(sx,fx,e).toFixed(1)+'px,'+lerp(sy,fy,e).toFixed(1)+'px) rotate('+lerp(s[2],(i-2)*1.2,e).toFixed(2)+'deg)';
   });
 }
@@ -865,25 +821,26 @@ function chatUpd(){
 let raf=0;
 function frame(time){
   raf=0;
-  const r=scene.getBoundingClientRect(),p=sceneP();
-  hdr.classList.toggle('light',r.bottom<70);
+  const S=SC[cur],r=S.el.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-S.pin.clientHeight));
   const live=r.bottom>0&&r.top<innerHeight;
-  if(live)render(p,time);
+  if(live)S.render(p,time);
+  hdr.classList.toggle('light',r.bottom<70||(live&&S.light(p)));
   if(inView(dial))dialUpd();
   if(inView(daysEl))streakUpd();
   if(inView(pile))pileUpd();
   if(inView(chat))chatUpd();
-  if(live&&p<.1&&!RM.matches&&!document.hidden)raf=requestAnimationFrame(frame);
+  if(live&&S.idle&&p<.06&&!RM.matches&&!document.hidden)raf=requestAnimationFrame(frame);
 }
 const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
 addEventListener('scroll',kick,{passive:true});
-const relayout=()=>{layout();kick();};
-const ro=new ResizeObserver(relayout);ro.observe(pin);
+const relayout=()=>{SC[cur].layout();kick();};
+const ro=new ResizeObserver(relayout);$$('.cs .cpin').forEach(el=>ro.observe(el));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
 addEventListener('load',relayout);
 document.addEventListener('visibilitychange',kick);
 RM.addEventListener?.('change',kick);
-layout();dialUpd();streakUpd();pileUpd();chatUpd();kick();
+{const h0=location.hash.slice(1);setConcept(SC[h0]?h0:'real',true);}
+dialUpd();streakUpd();pileUpd();chatUpd();kick();
 
 /* ---------- Guide: pick your type ---------- */
 const V={
@@ -917,16 +874,16 @@ showV('slot');
 
 /* ---------- Today's check ---------- */
 const CHECKS=[
-  ['Look under the kitchen sink for drips','Slow leaks rot cabinets before you notice.'],
-  ['Press the test button on one smoke alarm','A dead alarm is the most common fire-safety gap.'],
+  ['Check the dryer lint trap and vent hose','Lint is the top cause of dryer fires.','laundry','40% 50%'],
+  ['Look under the kitchen sink for drips','Slow leaks rot cabinets before you notice.','leak','72% 55%'],
+  ['Press the test button on one smoke alarm','A dead alarm is the most common fire-safety gap.','alarm','55% 25%'],
+  ['Hold the furnace filter up to a light','If you can\u2019t see light through it, it\u2019s time to change it.','basement','62% 62%'],
   ['Run water in a sink or shower you rarely use','Keeps the drain trap full, so sewer smells stay out.'],
   ['Test one GFCI outlet: press Test, then Reset','These outlets stop shocks near water. Make sure they trip.'],
-  ['Hold the furnace filter up to a light','If you can’t see light through it, it’s time to change it.'],
-  ['Check the dryer lint trap and vent hose','Lint is the top cause of dryer fires.'],
   ['Listen for a toilet that keeps running','A running toilet can waste hundreds of litres a day.']
 ];
-let ci=0;const tq=$('#tq'),tw=$('#tw'),tdone=$('#tdone');
-$('#tnext').addEventListener('click',()=>{ci=(ci+1)%CHECKS.length;tq.textContent=CHECKS[ci][0];tw.textContent=CHECKS[ci][1];tdone.textContent='Done';tdone.disabled=false;});
+let ci=0;const tq=$('#tq'),tw=$('#tw'),tdone=$('#tdone'),tph=$('#tph');
+$('#tnext').addEventListener('click',()=>{ci=(ci+1)%CHECKS.length;const c=CHECKS[ci];tq.textContent=c[0];tw.textContent=c[1];if(c[2]){tph.src='photos/'+c[2]+'.webp';tph.style.objectPosition=c[3];tph.hidden=false;}else tph.hidden=true;tdone.textContent='Done';tdone.disabled=false;});
 tdone.addEventListener('click',()=>{tdone.textContent='Done for today';tdone.disabled=true;});
 }
 </script>
