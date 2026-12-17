@@ -14,8 +14,8 @@
   --alert: #b3362b;
   --alert-soft: #f8e3e0;
   --sun: #f2b630;
-  --display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -108,18 +108,3 @@ p { margin: 0; }
 .doc th { font-weight: 700; background: var(--mist); }
 .scroll-x { overflow-x: auto; }
 .contact { font-weight: 700; user-select: all; }
-
-.brand > svg {width:36px;height:36px;transform:rotate(-35deg);color:#f2c230}
-.brand span {letter-spacing:-.05em}
-.doc article {min-width:0;overflow-wrap:anywhere}
-.doc h1 {letter-spacing:-.045em}
-.doc h2 {letter-spacing:-.03em}
-.doc .scroll-x {max-width:100%;border-radius:12px;overflow-wrap:normal}
-.doc .scroll-x table {min-width:630px}
-.nav a, .foot nav a {display:inline-flex;align-items:center;min-height:44px}
-:focus-visible {outline:3px solid #1269bb;outline-offset:3px;box-shadow:0 0 0 3px #fff}
-@media(max-width:580px){
-  .top .wrap {gap:3px 16px}
-  .nav {font-size:.92rem}
-  .foot nav {gap:4px 17px}
-}

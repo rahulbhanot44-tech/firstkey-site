@@ -118,9 +118,9 @@ svg .dot {fill:currentColor;stroke:none}
   .release {padding:0 8px;font-size:.76rem}
   .release:before {display:none}
 }
-/* The seven original scenes. Only the current image and copy are painted at rest. */
+/* The four scenes. Only the current image and copy are painted at rest. */
 #story {position:relative;background:#0d241e;color:white;--vh:100vh;--vh:100svh}
-#story.pinned {height:calc(var(--vh) * 3.75)}
+#story.pinned {height:calc(var(--vh) * 2.45)}
 .cpin {position:relative;isolation:isolate;overflow:hidden;min-height:var(--vh);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--head) + 42px) 0 128px}
 .pinned .cpin {position:sticky;top:0}
 .scene {position:absolute;inset:0;z-index:-2;opacity:0;visibility:hidden;transition:opacity .52s ease,visibility 0s .52s}
@@ -547,6 +547,13 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
 #soon .partner p{color:#cfe0d8;max-width:72ch}
 #soon .partner b{color:var(--tag)}
 #soon .partner .link{color:#fff}
+.try {display:flex;align-items:center;gap:14px;max-width:390px;min-height:88px}
+.try img {width:76px;height:auto;flex:none}
+.try b {color:var(--spruce)}
+.try p {line-height:1.4;margin-top:3px}
+#free .mail-note {font-size:.95rem;line-height:1.5;max-width:37ch;color:#e1eee8;margin-top:16px}
+#free .mail-note a {text-underline-offset:3px}
+@media(max-width:480px){.try img{width:60px}}
 </style>
 <noscript><style>.story-ui,.menu,.try,.mini-ring,.plan-tabs,.daily-controls,.guide-select,.progress-text{display:none!important}.cpin{padding-bottom:70px}#hdr{background:#102e27}</style></noscript>
 </head>
@@ -581,7 +588,7 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
 <header id="hdr">
   <div class="bar wide">
     <a class="logo" href="#top" aria-label="MyFirstKey home"><svg aria-hidden="true" focusable="false"><use href="#i-key"/></svg> MyFirstKey</a>
-    <a class="release" href="#free" aria-label="Coming soon to iPhone and Android">Coming soon</a>
+    <a class="release" href="#free" aria-label="Request a launch email">Notify me</a>
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     <nav id="navigation" aria-label="Main">
       <a href="#how">How it works</a><a href="#guides">Guides</a><a href="#records">Features</a><a href="#rentals">Rentals</a><a href="#help">FAQ</a>
@@ -592,13 +599,8 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
   <section id="story" aria-label="From your first key to your maintenance plan" aria-roledescription="photo story">
     <div class="cpin">
       <div class="scene active"><div class="art"><img src="photos/keys.webp" width="1536" height="1024" fetchpriority="high" alt="A house key with a yellow tag changes hands on the front porch."></div></div>
-      <div class="scene" aria-hidden="true"><div class="art"><img src="photos/door.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="A green front door opens onto a warmly lit hallway."></div></div>
-      <div class="scene" aria-hidden="true"><div class="art" style="--pos:65% 50%"><img src="photos/roof.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="Fall leaves fill an eavestrough."></div></div>
-      <div class="scene" aria-hidden="true"><div class="art"><img src="photos/alarm.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="A finger presses the test button on a smoke alarm."></div></div>
-      <div class="scene" aria-hidden="true"><div class="art" style="--pos:55% 50%"><img src="photos/tap.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="Frost coats an outdoor tap above a coiled garden hose."></div></div>
-      <div class="scene" aria-hidden="true"><div class="art" style="--pos:61% 88%"><img src="photos/basement.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="A new filter slides into the slot beside a furnace."></div></div>
       <div class="scene phone" aria-hidden="true"><div class="art">
-        <img src="photos/phone.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="A sample MyFirstKey screen shows three tasks for fall.">
+        <img src="photos/phone.webp" width="1536" height="1024" fetchpriority="auto" decoding="async" alt="A sample MyFirstKey screen shows three tasks for fall.">
         <div class="screen" aria-hidden="true">
           <div class="status">9:41<i></i><svg aria-hidden="true" focusable="false"><use href="#i-battery"/></svg></div>
           <div class="house"><svg aria-hidden="true" focusable="false"><use href="#i-house"/></svg> 12 Maple Ridge Cres</div>
@@ -611,6 +613,8 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
           <div class="dock"><b>Home</b><span>Plan</span><span>Records</span><span>Account</span></div>
         </div>
       </div></div>
+      <div class="scene" aria-hidden="true"><div class="art" style="--pos:55% 50%"><img src="photos/tap.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="Frost coats an outdoor tap above a coiled garden hose."></div></div>
+      <div class="scene" aria-hidden="true"><div class="art" style="--pos:61% 88%"><img src="photos/basement.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="A new filter slides into the slot beside a furnace."></div></div>
       <div class="hero-inner wide">
         <div id="captions">
           <div class="cap">
@@ -618,25 +622,19 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
             <h1>Know what’s next <br>for your home<span class="accent">.</span></h1>
             <p class="intro">The MyFirstKey app builds a maintenance plan around Ontario’s seasons and shows you the next three things to do.</p>
           </div>
-          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-house"/></svg> Moving in</p><h2>You have the keys.<br>Now what<span class="accent">?</span></h2><p class="intro">Add details about your home, from the furnace to the outdoor taps. MyFirstKey uses them to plan your upkeep.</p></div>
-          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg> Spring and fall</p><h2>Leaves in the<br>eavestroughs<span class="accent">?</span></h2><p class="intro">Get a reminder in spring and fall. When you mark the job done, you’ll have a record for next season.</p></div>
-          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-smoke"/></svg> Smoke alarms · Monthly</p><h2>When did you<br>last test them<span class="accent">?</span></h2><p class="intro">Your plan keeps track of routine checks, like testing your smoke alarms, so you don’t have to remember the date.</p></div>
+          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-house"/></svg> Sample home</p><h2>One plan<span class="accent">.</span><br>Three tasks<span class="accent">.</span></h2><p class="intro">Here’s a fall plan for an Ontario home. Check the furnace filter, test the smoke alarms and get the outdoor taps ready for frost.</p></div>
           <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-snow"/></svg> Before the first frost</p><h2>One last look<br>outside<span class="accent">.</span></h2><p class="intro">It’s easy to forget the outdoor taps. Your fall plan includes a reminder to get them ready for winter.</p></div>
           <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-furnace"/></svg> Step-by-step guides</p><h2>Which filter<br>fits here<span class="accent">?</span></h2><p class="intro">Choose your filter type. The guide shows you where to find the size and which way the new filter goes in.</p></div>
-          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-house"/></svg> Sample home</p><h2>One plan<span class="accent">.</span><br>Three tasks<span class="accent">.</span></h2><p class="intro">For this home, fall starts with the furnace filter, smoke alarms and outdoor taps. See how the list changes with the season.</p></div>
         </div>
         <div class="hero-links"><a class="pill down" href="#how">Try a sample plan <svg aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><span>Free for one home<small>iPhone and Android</small></span></div>
       </div>
       <div class="story-ui wide" role="group" aria-label="Photo story controls">
-        <div class="counter" aria-hidden="true"><b id="number">01</b><span>/</span><span>07</span></div>
+        <div class="counter" aria-hidden="true"><b id="number">01</b><span>/</span><span>04</span></div>
         <div class="progress" role="group" aria-label="Choose a scene">
           <button aria-label="1. First key" data-scene="0" aria-current="step"></button>
-          <button aria-label="2. Moving in" data-scene="1"></button>
-          <button aria-label="3. Eavestroughs" data-scene="2"></button>
-          <button aria-label="4. Smoke alarms" data-scene="3"></button>
-          <button aria-label="5. Outdoor taps" data-scene="4"></button>
-          <button aria-label="6. Furnace filter" data-scene="5"></button>
-          <button aria-label="7. App preview" data-scene="6"></button>
+          <button aria-label="2. App preview" data-scene="1"></button>
+          <button aria-label="3. Outdoor taps" data-scene="2"></button>
+          <button aria-label="4. Furnace filter" data-scene="3"></button>
         </div>
         <div class="arrows">
           <span class="scroll-label" aria-hidden="true">Scroll to explore <svg aria-hidden="true" focusable="false"><use href="#i-down"/></svg></span>
@@ -653,7 +651,7 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
         <p class="eyebrow">Your seasonal plan</p>
         <h2 id="plan-title">One home.<br>Four seasons.</h2>
         <p class="lede">Tell MyFirstKey about your home and its equipment. You’ll see your next three tasks and get reminders when they’re due.</p>
-        <p class="try">Pick a season and tick off a sample task.</p>
+        <div class="try"><img id="coach" src="kiko/hello.png" width="440" height="460" alt="" loading="lazy"><div><b id="coach-name">Meet Kiko</b><p id="tip">Pick a season, then check off a task to see your progress.</p></div></div>
         <div class="plan-tabs" role="group" aria-label="Choose a season for the sample plan">
           <button aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg> Spring</button>
           <button aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-sun"/></svg> Summer</button>
@@ -832,7 +830,8 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
         <p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-maple"/></svg> MyFirstKey</p>
         <h2 id="launch-title">Free for one home<span class="accent">.</span></h2>
         <p class="lede">Coming soon to iPhone and Android for homeowners, landlords and tenants in Ontario.</p>
-        <a href="get.html" class="pill">Launch details <svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+        <a href="mailto:support@myfirstkey.ca?subject=MyFirstKey%20launch%20alert&amp;body=Please%20email%20me%20once%20when%20MyFirstKey%20launches%20in%20Ontario.%20Thank%20you!" class="pill">Request a launch email <svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+        <p class="mail-note">Send the draft in your mail app to request one launch alert. You can also email support@myfirstkey.ca directly.</p>
       </div>
       <figure><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/couple.webp" alt="A couple sharing coffee on the steps of their new home."></figure>
     </div>
@@ -1035,6 +1034,9 @@ h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:any
   const seasonName = () => seasons[season].textContent.trim();
   function planProgress(changed) {
     const count = states[season].filter(Boolean).length;
+    $('#coach').src = 'kiko/' + (count===3 ? 'party' : count ? 'check' : season===3 ? 'winter' : 'hello') + '.png';
+    $('#coach-name').textContent = count===3 ? 'All done for '+seasonName().toLowerCase()+'!' : count ? 'Kiko’s next pick' : 'Meet Kiko';
+    $('#tip').textContent = count===3 ? 'Try another season to see what changes.' : count ? taskData[season][states[season].indexOf(false)][0]+'.' : 'Pick a season, then check off a task to see your progress.';
     $('#count').textContent = count + '/3';
     $('.mini-ring').style.setProperty('--pct',(100*count/3)+'%');
     $('#plan-status').textContent = seasonName()+'. '+count+' of 3 complete. '+
