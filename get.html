@@ -15,6 +15,7 @@
   .get .draw { width: 64px; height: 64px; }
   .get p { color: var(--muted); font-size: 1.1rem; }
   .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  [hidden]{display:none!important}
 </style>
 <script>
   // Fill these in once the app is live in each store. Until then the page shows "coming soon".
@@ -30,7 +31,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="MyFirstKey home">
+    <a class="brand" href="index.html" aria-label="MyFirstKey home">
       <span class="draw"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 22L24 7l18 15"/><path class="f" d="M10 19v23h28V19"/><rect x="20" y="28" width="8" height="14"/><rect x="14" y="23" width="5" height="5"/><rect x="29" y="23" width="5" height="5"/></svg></span><span>MyFirstKey</span>
     </a>
   </div>
@@ -39,17 +40,17 @@
   <div class="wrap">
     <span class="draw"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="f" x="4" y="10" width="8" height="30"/><path d="M12 22h16a6 6 0 0 1 6 6v4"/><path d="M20 22v-6M15 14h10"/><path d="M34 36v2M31 41l-1 2M37 41l1 2"/></svg></span>
     <h1>Get MyFirstKey</h1>
-    <p id="msg">MyFirstKey is coming soon to iPhone and Android. Free for homeowners.</p>
+    <p id="msg">MyFirstKey is coming soon to iPhone and Android. Free for one home. <a href="mailto:support@myfirstkey.ca?subject=MyFirstKey%20launch%20alert&amp;body=Please%20email%20me%20once%20when%20MyFirstKey%20launches%20in%20Ontario.%20Thank%20you!">Request a launch alert</a> by sending the email draft.</p>
     <div class="stores" id="stores" hidden>
       <a class="btn solid" id="ios" href="#">Download on the App Store</a>
       <a class="btn" id="android" href="#">Get it on Google Play</a>
     </div>
-    <p><a href="./">See what MyFirstKey does</a></p>
+    <p><a href="index.html">See what MyFirstKey does</a></p>
   </div>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="Site"><a href="./">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+    <nav aria-label="Site"><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
     <p>© 2026 MyFirstKey · Made in Ontario</p>
   </div>
 </footer>
@@ -64,3 +65,4 @@
 </script>
 </body>
 </html>
+

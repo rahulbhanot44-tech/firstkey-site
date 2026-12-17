@@ -3,413 +3,1123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MyFirstKey | Ontario Home Maintenance &amp; Warranty Reminders</title>
+<title>MyFirstKey | Home Maintenance App for Ontario</title>
+<meta name="description" content="Plan seasonal home maintenance in Ontario, see your next three tasks and keep warranty reminders and rental repairs together. Coming soon to iPhone and Android.">
+<meta name="theme-color" content="#102e27">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://myfirstkey.ca/">
-<meta property="og:title" content="MyFirstKey — Ontario home maintenance and warranty reminders">
-<meta property="og:description" content="Keep maintenance tasks, home records and warranty reminders in one place.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f4a3f'/%3E%3Cg transform='rotate(-35 24 24)' fill='%23f2c230'%3E%3Ccircle cx='15' cy='24' r='10'/%3E%3Ccircle cx='15' cy='24' r='4' fill='%231f4a3f'/%3E%3Cpath d='M24 21h20v6h-4v6h-5v-6h-3v4h-5v-4h-3z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="photos/keys.webp" fetchpriority="high">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="MyFirstKey">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="MyFirstKey | Home maintenance for Ontario">
+<meta property="og:description" content="A seasonal plan for your home, three tasks at a time. Free for one home. Coming soon to iPhone and Android.">
 <meta property="og:url" content="https://myfirstkey.ca/">
-<meta name="description" content="MyFirstKey reminds Ontario homeowners what their home needs and when, keeps every record in one place, and helps when something breaks. Free for homeowners.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zilla+Slab:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<meta property="og:image" content="https://myfirstkey.ca/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A front door key changing hands on a sunny porch">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"MyFirstKey","url":"https://myfirstkey.ca/","image":"https://myfirstkey.ca/photos/share.jpg","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android","inLanguage":"en-CA","description":"A home maintenance app for Ontario homeowners, landlords and tenants. Coming soon to iPhone and Android.","featureList":["Seasonal maintenance plans","Step-by-step guides","Warranty reminders","Repair requests","Weather alerts"],"audience":{"@type":"Audience","geographicArea":{"@type":"AdministrativeArea","name":"Ontario, Canada"}}}
+</script>
 <style>
-  /* Home page only. */
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; align-items: center; padding-block: 56px 48px; }
-  .hero .lead { display: grid; gap: 18px; }
-  .hero p.sub { font-size: 1.2rem; color: var(--muted); max-width: 34ch; }
-  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero .soon { color: var(--muted); font-size: 0.98rem; }
-  .tag-art { width: 100%; max-width: 440px; justify-self: center; height: auto; }
-  .tag-art .tag { fill: var(--tag); }
-  .tag-art .tag-edge { fill: none; stroke: var(--tag-ink); stroke-opacity: 0.25; stroke-width: 2; }
-  .tag-art .hole { fill: var(--paper); stroke: var(--tag-ink); stroke-opacity: 0.35; stroke-width: 2; }
-  .tag-art .cord { fill: none; stroke: var(--spruce); stroke-width: 3; stroke-linecap: round; }
-  .tag-art .ring { fill: none; stroke: var(--muted); stroke-width: 6; }
-  .tag-art .key { fill: var(--spruce-soft); stroke: var(--spruce); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-  .tag-art .big { font-family: var(--display); font-weight: 700; font-size: 40px; fill: var(--tag-ink); }
-  .tag-art .small { font-family: var(--display); font-weight: 700; font-size: 24px; fill: var(--tag-ink); fill-opacity: 0.78; }
-  .tag-art .mini { font-family: var(--body); font-size: 14px; fill: var(--tag-ink); fill-opacity: 0.7; }
-  .tag-art .tap * { fill: none; stroke: var(--tag-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  @media (prefers-reduced-motion: no-preference) {
-    .tag-art .swing { transform-origin: 96px 62px; animation: swing 2.4s ease-out 0.2s 1 both; }
-    @keyframes swing { 0% { transform: rotate(-9deg); } 35% { transform: rotate(5deg); } 65% { transform: rotate(-2deg); } 100% { transform: rotate(0deg); } }
-  }
-
-  section { scroll-margin-top: 12px; }
-  .band { background: var(--mist); }
-  .block { padding-block: 56px; display: grid; gap: 28px; }
-  .block > header { display: grid; gap: 10px; max-width: 60ch; }
-  .block > header p { color: var(--muted); font-size: 1.1rem; }
-
-  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
-  .feature { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
-  .feature .draw { width: 52px; height: 52px; grid-row: span 2; }
-  .feature p { color: var(--muted); }
-
-  .seasons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .season { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; }
-  .season h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .season h3 small { font-family: var(--body); font-weight: 400; font-size: 0.85rem; color: var(--muted); }
-  .season ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .season li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center; }
-  .season li .draw { width: 36px; height: 36px; }
-  .season li b { display: block; font-weight: 700; line-height: 1.3; }
-  .season li span { color: var(--muted); font-size: 0.92rem; }
-  .when { display: inline-block; background: var(--tag); color: var(--tag-ink); border-radius: 6px; padding: 0 7px; font-weight: 700; font-size: 0.85rem; }
-
-  .tarion { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: form; }
-  .tarion li { position: relative; padding: 46px 18px 0 0; display: grid; gap: 4px; counter-increment: form; }
-  .tarion li::before { content: counter(form); position: absolute; top: 0; left: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--spruce); color: var(--on-spruce); display: grid; place-items: center; font-weight: 700; z-index: 1; }
-  .tarion li::after { content: ""; position: absolute; top: 15px; left: 32px; right: 0; border-top: 2px dashed var(--line); }
-  .tarion li:last-child::after { display: none; }
-  .tarion p { color: var(--muted); }
-
-  .split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .who { display: grid; gap: 12px; align-content: start; }
-  .who .draw { width: 48px; height: 48px; }
-  .who ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: var(--muted); }
-  .who li::marker { color: var(--spruce); }
-  .join { background: var(--spruce); color: var(--on-spruce); border-radius: 14px; padding: 20px 22px; display: grid; gap: 6px; }
-  .join h3 { color: var(--on-spruce); }
-
-  .sos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-  .sos .alert { background: var(--alert-soft); border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px; }
-  .sos .alert h3 { color: var(--alert); }
-
-  .promise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
-  .promise li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
-  .promise li::before { content: ""; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--spruce-soft); border: 2px solid var(--spruce);
-    -webkit-mask: none; box-shadow: inset 0 0 0 4px var(--spruce-soft); }
-
-  .faq { display: grid; gap: 10px; max-width: 70ch; }
-  .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 0 18px; }
-  .faq summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style-position: outside; }
-  .faq details p { padding-bottom: 16px; color: var(--muted); }
-  .faq details[open] summary { color: var(--spruce); }
-
-  @media (max-width: 900px) {
-    .features, .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .seasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 680px) {
-    .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 36px 32px; }
-    .tag-art { max-width: 340px; }
-    .features, .split, .seasons, .sos, .promise { grid-template-columns: minmax(0, 1fr); }
-    .tarion { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .tarion li { padding: 0 0 0 48px; min-height: 32px; }
-    .tarion li::after { display: none; }
-    .block { padding-block: 44px; }
-  }
-
-  /* V2 marketing design */
-  .hero{background:var(--mist)}.hero .wrap{padding-block:66px 58px;gap:60px}.hero h1{font-size:clamp(2.65rem,5vw,4.3rem);letter-spacing:-.055em;line-height:1.02}.hero h1 span{color:var(--spruce)}.eyebrow{color:var(--spruce);font-size:.75rem;font-weight:800;letter-spacing:.14em}.hero .sub{font-size:1.17rem;max-width:48ch;line-height:1.6}.product-stage{border-radius:36px;background:var(--spruce-soft);padding:26px 22px 16px;display:grid;justify-items:center;gap:9px}.product-phone{background:#f4f6f2;color:#182b24;border:7px solid #1f4a3f;border-radius:32px;padding:17px;max-width:330px;width:100%;box-shadow:0 20px 50px #132b2525;font-size:12px;line-height:1.35;display:grid;gap:11px}.phone-header{display:flex;align-items:center;gap:8px;font-size:16px}.phone-mark{background:#1f4a3f;color:#cbe69b;padding:4px 8px;border-radius:10px}.phone-demo{margin-left:auto;color:#53665d;font-size:10px}.phone-kicker{font-size:9px;color:#53665d;letter-spacing:.12em;font-weight:800;margin-top:4px}.product-phone h2{font-family:system-ui,sans-serif;color:#182b24;font-size:21px;letter-spacing:-.04em;margin-top:-9px}.phone-sub{color:#53665d;margin-top:-9px}.phone-seg{background:#fff;border:1px solid #dce5dd;border-radius:12px;padding:4px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;font-size:10px;color:#53665d}.phone-seg b{background:#1f4a3f;color:#fff;border-radius:8px;padding:8px 2px}.phone-score{background:#1f4a3f;color:#fff;padding:15px;border-radius:20px;display:grid;gap:10px}.phone-score>small{font-size:9px;letter-spacing:.09em;color:#d5e9df;font-weight:700}.phone-score-row{display:flex;gap:13px;align-items:center}.phone-ring{width:83px;height:83px;flex:none;border:7px solid #cbe69b;border-left-color:#54766a;border-radius:50%;display:grid;place-content:center;text-align:center}.phone-ring strong{font-size:27px;line-height:1}.phone-ring small{font-size:9px;color:#d5e9df}.phone-score-row b{font-size:17px}.phone-score-row p{color:#d5e9df;font-size:10px;margin:3px 0 5px}.phone-score-row span{font-size:10px;color:#cbe69b;font-weight:700}.phone-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.phone-actions div{display:grid;gap:6px;border-radius:13px;background:#fff;border:1px solid #dce5dd;padding:9px;font-weight:700;font-size:10px}.phone-actions div span{width:25px;height:25px;background:#e1ece8;border-radius:8px;display:grid;place-items:center;color:#1f4a3f;font-size:16px}.phone-priorities{display:grid;gap:8px}.phone-priorities>strong{font-size:14px}.phone-priorities>div{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:9px;border:1px solid #dce5dd}.phone-task-icon{background:#e1ece8;color:#1f4a3f;border-radius:8px;width:27px;height:27px;display:grid;place-items:center}.phone-priorities>div>span:nth-child(2){flex:1}.phone-priorities small{display:block;color:#53665d}.phone-nav{display:flex;justify-content:space-around;color:#53665d;font-size:10px;border-top:1px solid #dce5dd;padding-top:10px}.phone-nav b{color:#1f4a3f}.stage-caption{color:var(--muted);font-size:.75rem}.features{gap:16px}.feature{padding:22px;border:1px solid var(--line);background:var(--paper);border-radius:22px;grid-template-columns:44px 1fr}.feature .draw{width:44px;height:44px}.feature h3{font-size:1.1rem}.season,.join,.faq details{border-radius:20px}.block{padding-block:70px}.tarion li{padding-right:20px}.top .wrap{padding-block:18px}.top .nav a{font-weight:600}.hero .btn{border-radius:14px}.hero .soon{font-size:.9rem}@media(max-width:680px){.hero .wrap{padding-block:36px;gap:28px}.product-stage{padding:18px}.hero h1{font-size:2.8rem}.block{padding-block:44px}.feature{padding:18px}}
-.v3-roles .who{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px}.v3-roles a{font-weight:700}.v3-buddy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.v3-buddy article{padding:20px;border:1px solid var(--line);border-radius:24px;background:var(--paper);text-align:center}.v3-buddy img{width:120px;height:140px;object-fit:contain}@media(max-width:560px){.v3-buddy{grid-template-columns:1fr}}
-
-.v4-stage{position:relative;overflow:visible;background:radial-gradient(ellipse at 40% 45%,#e1efd7,#f7f4ec)!important;min-height:480px;display:flex;align-items:center;justify-content:flex-end;padding:24px!important;border-radius:36px}.v4-kiko{position:absolute;left:-12%;bottom:5%;width:56%;max-height:430px;object-fit:contain;z-index:2;filter:drop-shadow(0 10px 12px #1b3d2825)}.v4-stage .product-phone{max-width:275px;position:relative;z-index:1;margin-left:auto!important;margin-right:0!important;transform:rotate(3deg)}.v3-buddy img{width:100%!important;height:230px!important;object-fit:contain}.feature img.draw{border-radius:14px;width:68px;height:68px;object-fit:contain}.feature{grid-template-columns:68px 1fr}.v3-buddy article{background:#f8f5ed}.hero{background:#f8f5ed!important}.hero h1{color:#164d37}.hero h1 span{color:#568744}@media(max-width:720px){.v4-stage{min-height:350px}.v4-kiko{left:-7%;width:48%}.v4-stage .product-phone{max-width:235px}.v3-buddy img{height:175px!important}}
+/* MyFirstKey · spruce, mist and key-tag yellow */
+:root {
+  --spruce:#1f4a3f; --tag:#f2c230; --deep:#102e27; --ink:#122820; --muted:#4c6158;
+  --paper:#fff; --mist:#f3f5f1; --soft:#e4eee8; --brand:var(--spruce); --line:#d5dfd9;
+  --gutter:clamp(22px,6.5vw,124px); --head:78px; --round:32px;
+  --space:clamp(78px,8.4vw,136px); --ease:cubic-bezier(.22,.7,.18,1);
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark) {
+  :root {--ink:#f3f6f4;--muted:#b2c4ba;--paper:#101d18;--mist:#182922;--soft:#244036;--brand:#a4d7be;--line:#395048;color-scheme:dark}
+}
+*,:before,:after {box-sizing:border-box}
+html {scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body {margin:0;color:var(--ink);background:var(--paper);font:1.0625rem/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em}
+main,section,article,div,figure,li,header,footer,button {min-width:0}
+h1,h2,h3,h4,p,figure,ol,ul,fieldset {margin:0}
+h1,h2,h3,h4 {line-height:1.04;letter-spacing:-.052em;text-wrap:balance;font-weight:700}
+h2 {font-size:clamp(2.45rem,4.75vw,4.65rem)}
+h3 {font-size:clamp(1.7rem,2.5vw,2.45rem);letter-spacing:-.04em;line-height:1.12}
+ul,ol {padding:0;list-style:none}
+a {color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,select {font:inherit;color:inherit}
+button,summary,label,select {cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,fieldset {background:none;padding:0;border:0}
+button {letter-spacing:inherit;touch-action:manipulation}
+img {display:block;max-width:100%;height:auto}
+svg {display:block;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+svg .f {fill:currentColor;fill-opacity:.08}
+svg .dot {fill:currentColor;stroke:none}
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid #1269bb;outline-offset:4px;box-shadow:0 0 0 4px #fff}
+.sr,.skip:not(:focus) {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus {position:fixed;top:12px;left:12px;z-index:1000;padding:14px 20px;background:white;color:#123;border-radius:10px}
+.wrap,.wide {width:calc(100% - 2 * var(--gutter));max-width:1180px;margin-inline:auto}
+.wide {max-width:1390px}
+.band {padding-block:var(--space)}
+.eyebrow {font-size:.8rem;font-weight:700;line-height:1.4;text-transform:uppercase;letter-spacing:.125em;color:var(--brand);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.lede {font-size:clamp(1.08rem,1.5vw,1.38rem);line-height:1.48;letter-spacing:-.018em;color:var(--muted);margin-top:22px;max-width:42ch;text-wrap:pretty}
+.pill,.round-btn,.link {display:inline-flex;justify-content:center;align-items:center;gap:14px;min-height:48px;line-height:1.25;font-size:1rem;font-weight:600;text-decoration:none}
+.pill,.round-btn {border-radius:99px;background:var(--tag);color:#102b22;padding:16px 24px;transition:background .2s,transform .25s var(--ease)}
+.pill svg,.link svg {width:19px;height:19px;stroke-width:2.1;transition:transform .25s var(--ease)}
+.link {gap:7px;color:var(--brand)}
+.link:hover {text-decoration:underline}
+.pill:active,.round-btn:active {transform:scale(.97)}
+.round-btn {height:48px;width:48px;flex:none;border:1px solid #ffffff70;color:#fff;background:#10231c45;backdrop-filter:blur(14px);padding:0}
+.round-btn svg {width:22px;height:22px}
+.spruce {background:var(--spruce);color:white}
+@media(hover:hover){
+  .pill:hover {background:#ffcf44}
+  .pill.spruce:hover {background:#13392f}
+  .round-btn:hover {background:#ffffff38}
+  .link:hover svg {transform:translateX(3px)}
+  .down:hover svg {transform:translateY(3px)}
+}
+/* Navigation */
+#hdr {position:fixed;inset:0 0 auto;z-index:40;color:white;background:transparent;transition:color .22s,background .22s,box-shadow .22s}
+#hdr.solid,#hdr.open {background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.bar {display:flex;justify-content:space-between;align-items:center;gap:26px;height:var(--head)}
+.logo {display:inline-flex;align-items:center;gap:9px;font-size:1.53rem;font-weight:750;letter-spacing:-.05em;text-decoration:none;min-height:44px}
+.logo svg {width:36px;height:36px;transform:rotate(-35deg);color:var(--tag);stroke:none}
+@media(min-width:901px){.release{order:3}.bar nav{order:2}}
+.bar nav {display:flex;align-items:center;gap:clamp(20px,2.5vw,42px)}
+.bar nav a {display:flex;align-items:center;min-height:44px;font-size:.963rem;font-weight:500;text-decoration:none;position:relative}
+.bar nav a:after {position:absolute;bottom:5px;left:0;right:0;height:2px;content:"";transform:scaleX(0);transition:transform .25s var(--ease);background:var(--tag)}
+.bar nav a:hover:after,.bar nav a[aria-current]:after {transform:scaleX(1)}
+.release {display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:40px;border:1px solid #ffffff80;background:#0e231d3d;min-height:44px;font-size:.9375rem;font-weight:600;text-decoration:none;padding:0 19px;transition:background .22s}
+.release:before {content:"";width:8px;height:8px;border-radius:50%;background:var(--tag)}
+.release:hover {background:#fff2}
+.solid .release,.open .release {background:var(--spruce);color:white;border-color:transparent}
+.menu {display:none}
+@media(max-width:900px){
+  :root {--head:66px;--round:24px;--gutter:clamp(20px,5.7vw,44px)}
+  .bar {gap:12px}
+  .logo {font-size:1.32rem;gap:6px}
+  .logo svg {width:31px;height:31px}
+  .release {margin-left:auto;font-size:.82rem;gap:7px;padding:0 12px}
+  .menu {display:grid;place-content:center;gap:5px;width:44px;height:44px;margin-right:-6px}
+  .menu span {height:2px;width:22px;background:currentColor;border-radius:4px;transition:transform .2s}
+  .open .menu span:first-child {transform:translateY(3.5px) rotate(45deg)}
+  .open .menu span+span {transform:translateY(-3.5px) rotate(-45deg)}
+  .bar nav {display:none;position:absolute;top:100%;left:0;right:0;overflow:auto;max-height:calc(100vh - var(--head));max-height:calc(100svh - var(--head));background:var(--paper);padding:10px var(--gutter) 26px;box-shadow:0 26px 32px #0a1b1626}
+  .open .bar nav {display:block}
+  .bar nav a {min-height:52px;font-size:1.18rem;border-top:1px solid var(--line)}
+  .bar nav a:after {display:none}
+}
+@media(max-width:370px){
+  .bar {gap:4px}
+  .bar .logo {font-size:1.1rem;gap:4px}
+  .logo svg {width:26px}
+  .release {padding:0 8px;font-size:.76rem}
+  .release:before {display:none}
+}
+/* The four scenes. Only the current image and copy are painted at rest. */
+#story {position:relative;background:#0d241e;color:white;--vh:100vh;--vh:100svh}
+#story.pinned {height:calc(var(--vh) * 2.45)}
+.cpin {position:relative;isolation:isolate;overflow:hidden;min-height:var(--vh);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--head) + 42px) 0 128px}
+.pinned .cpin {position:sticky;top:0}
+.scene {position:absolute;inset:0;z-index:-2;opacity:0;visibility:hidden;transition:opacity .52s ease,visibility 0s .52s}
+.scene.active {opacity:1;visibility:visible;transition-delay:0s;z-index:-1}
+.art {position:absolute;inset:0 -10% 0 16%;transform:scale(1.035);transition:transform .95s var(--ease)}
+.active .art {transform:scale(1)}
+.art>img {height:100%;width:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.scene:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d241e 16%,rgba(9,32,25,.77) 31%,rgba(8,28,22,.44) 48%,rgba(9,25,18,.03) 69%),linear-gradient(0deg,#051a15b0,transparent 27%)}
+.scene:first-child .art {left:22%;right:-16%}
+.scene:first-child:after {background:linear-gradient(90deg,#0d241e 22%,rgba(11,34,27,.78) 33%,rgba(9,26,20,.49) 52%,transparent 67%),linear-gradient(0deg,#051a15ab,transparent 23%)}
+.cpin:before {content:"";position:absolute;inset:0 0 auto;height:calc(var(--head) * 2.3);background:linear-gradient(#061b16df,#071b1580 43%,transparent);pointer-events:none}
+.hero-inner {position:relative}
+.cap {max-width:59%;text-shadow:0 1px 18px #051a1526}
+.cap .eyebrow {color:#fff3cd;gap:10px;margin-bottom:24px}
+.cap .eyebrow svg {height:22px;width:22px;color:var(--tag)}
+.cap:first-child .eyebrow svg {fill:currentColor;stroke:none}
+.cap h1,.cap h2 {font-size:clamp(3.6rem,6.15vw,6.7rem);letter-spacing:-.055em;line-height:1.01;text-wrap:initial}
+.cap h2 {font-size:clamp(3.3rem,5.75vw,6.1rem)}
+.cap .accent {color:var(--tag)}
+.cap .intro {font-size:clamp(1.125rem,1.52vw,1.55rem);letter-spacing:-.013em;line-height:1.48;max-width:min(36ch,39vw);color:#f4f7f5;margin-top:24px;text-wrap:pretty}
+.hero-links {display:flex;align-items:center;gap:23px;flex-wrap:wrap;margin-top:33px}
+.hero-links .pill {padding:17px 25px;min-height:56px;gap:20px}
+.hero-links span {font-size:.99rem;color:#f1f5f3;font-weight:500;line-height:1.35}
+.hero-links small {display:block;margin-top:3px;color:#d0ded8;font-size:.88em}
+.story-ui {display:flex;align-items:center;gap:26px;position:absolute;bottom:clamp(26px,5.5vh,68px);left:0;right:0}
+.progress,.arrows,.counter {display:flex;align-items:center}
+.arrows {gap:12px;margin-left:auto}
+.counter {font-variant-numeric:tabular-nums;font-size:.9375rem;letter-spacing:.04em;gap:9px;font-weight:600}
+.counter span {font-weight:400;color:#eef2efcf}
+.progress {width:min(29vw,378px)}
+.progress button {display:grid;align-items:center;flex:1;height:48px;padding-inline:4px}
+.progress button:after {content:"";display:block;height:3px;border-radius:8px;background:#ffffff88;transition:background .25s}
+.progress button[aria-current]:after {background:var(--tag)}
+.progress button:not([aria-current]):hover:after {background:white}
+.scroll-label {display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:white;margin-right:12px}
+.scroll-label svg {width:16px;height:16px}
+@media(min-width:901px) and (min-aspect-ratio:2/1){
+  .cap h1,.cap h2 {font-size:min(6vw,11.5vh)}
+  .cpin {padding-block:98px 104px}
+  .story-ui {bottom:26px}
+  .art>img {object-position:50% 45%}
+}
+/* The phone screen is positioned relative to the original 1536 × 1024 photo. */
+.scene.phone .art {left:var(--phone-x,70%);right:auto;top:50%;bottom:auto;width:max(64%,calc(var(--vh) * 1.50));aspect-ratio:3/2;translate:-50% -50%;container-type:inline-size}
+.phone:after {background:linear-gradient(90deg,#0d241e 0%,#0d241efc max(29%,calc(70% - 75svh)),transparent calc(70% - 17svh)),linear-gradient(0deg,#071d1890,transparent 13%)}
+.screen {position:absolute;inset:12.4% auto auto 38.95%;width:23.2%;height:73.8%;border-radius:2.95cqw;overflow:hidden;background:#f3f6f2;color:#112d25;padding:1.1cqw;display:flex;flex-direction:column;gap:1.02cqw;font-size:.99cqw;line-height:1.25;letter-spacing:-.015em}
+.status {display:flex;align-items:center;justify-content:space-between;padding:0 .9cqw;font-weight:bold;font-size:1.01cqw}
+.status i {background:#131917;width:6.3cqw;height:1.8cqw;border-radius:99px;margin-right:.7cqw}
+.status svg {width:1.8cqw}
+.screen strong {font-size:1.5cqw;letter-spacing:-.04em}
+.screen .house {display:flex;align-items:center;gap:.45cqw;font-weight:600;font-size:1.04cqw;margin-top:.4cqw}
+.screen .rating {display:flex;gap:1cqw;background:#1f4a3f;border-radius:1.35cqw;color:white;align-items:center;padding:1cqw}
+.rating b {display:grid;place-content:center;width:4.2cqw;height:4.2cqw;border-radius:50%;background:radial-gradient(closest-side,#1f4a3f 74%,transparent 76%),conic-gradient(#f2c230 79%,#517268 0);font-size:1.35cqw}
+.screen small {display:block;margin-top:.25cqw;font-size:.83cqw}
+.screen .task {display:flex;gap:.7cqw;align-items:center;background:white;border-radius:1.1cqw;padding:.9cqw .8cqw;min-height:5.1cqw;box-shadow:0 .12cqw .44cqw #1830240d}
+.task svg {width:2.5cqw;height:2.5cqw}
+.task small {color:#53685b}
+.task:after {content:"";margin-left:auto;border:.12cqw solid #95aba2;border-radius:50%;width:1.22cqw;height:1.22cqw}
+.screen .k-note {display:flex;align-items:center;gap:.4cqw;padding:.5cqw .7cqw;background:#e2ede7;border-radius:1cqw}
+.k-note img {width:4.1cqw;height:auto}
+.screen .dock {display:flex;justify-content:space-around;font-size:.78cqw;border-top:.1cqw solid #d5ded8;margin-top:auto;padding:1cqw 0 .65cqw}
+.screen:after {content:"";height:.31cqw;width:7.4cqw;background:#14211b;position:absolute;bottom:.55cqw;border-radius:99px;left:calc(50% - 3.7cqw)}
+@media(max-width:900px) and (orientation:portrait), (max-width:700px) {
+  .cpin {justify-content:flex-end;padding:calc(var(--vh) * .405) 0 calc(110px + env(safe-area-inset-bottom));--photo-h:calc(var(--vh) * .66)}
+  .scene .art,.scene:first-child .art {inset:0 0 auto;height:var(--photo-h);-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+  .scene:after,.scene:first-child:after {background:linear-gradient(0deg,#0d241e 0%,#0d241ef5 9%,#0d241eb5 25%,transparent 45%) top / 100% calc(var(--photo-h) + 1px) no-repeat}
+  .cpin:before {background:linear-gradient(#061b16ea,#061b1673 45%,transparent)}
+  .cap {max-width:100%}
+  .cap h1,.cap h2 {font-size:clamp(2.1rem,10.6vw,4.8rem);letter-spacing:-.057em;line-height:1.035}
+  .cap .eyebrow {font-size:.72rem;letter-spacing:.11em;margin-bottom:14px}
+  .cap .eyebrow svg {width:19px;height:19px}
+  .cap .intro {max-width:40ch;font-size:clamp(1.02rem,4.35vw,1.25rem);margin-top:15px;line-height:1.45}
+  .hero-links {margin-top:22px;gap:13px}
+  .hero-links .pill {font-size:.94rem;padding:14px 19px;min-height:50px;gap:12px}
+  .hero-links span {font-size:.87rem}
+  .story-ui {bottom:calc(23px + env(safe-area-inset-bottom));gap:12px}
+  .progress {width:auto;flex:1;margin-inline:-3px 7px}
+  .progress button {padding-inline:2.5px}
+  .counter {font-size:.79rem;gap:5px}
+  .arrows {gap:8px}
+  .scroll-label {display:none}
+  .round-btn {width:45px;min-height:45px;height:45px}
+  .scene.phone .art {top:calc(var(--photo-h) * .46);left:50%;height:auto;width:calc(var(--photo-h) * 1.04);mask-image:linear-gradient(transparent,#000 11%,#000 88%,transparent 99%);-webkit-mask-image:linear-gradient(transparent,#000 11%,#000 88%,transparent 99%)}
+  .scene.phone:after {background:linear-gradient(0deg,#0d241e,transparent 19%) top/100% calc(var(--photo-h)*.81 + 1px) no-repeat}
+  .scene.phone {background:linear-gradient(to bottom,#192820, #0d241e 11%)}
+}
+@media(min-width:601px) and (max-width:900px) and (orientation:portrait) {
+  .scene.phone .art {width:max(100%,calc(var(--photo-h) * 1.04));top:calc(var(--photo-h) * .45)}
+  .scene.phone:after {background:linear-gradient(0deg,#0d241e 12%,transparent 37%) top/100% var(--photo-h) no-repeat}
+}
+@media(max-width:760px) and (max-height:750px) {
+  .cpin {padding-block:calc(var(--vh)*.38) 86px;--photo-h:calc(var(--vh) * .60)}
+  .cap h1,.cap h2 {font-size:clamp(2rem,9.7vw,3.35rem)}
+  .cap .intro {font-size:1rem;margin-top:12px;line-height:1.4}
+  .cap .eyebrow {margin-bottom:11px}
+  .hero-links {margin-top:16px}
+  .story-ui {bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+  .hero-links {gap:10px}
+  .hero-links .pill {font-size:.88rem;padding:12px 14px;gap:7px}
+  .hero-links span {font-size:.76rem}
+  .story-ui {gap:9px}
+  .progress {margin-right:0}
+}
+@media(orientation:landscape) and (max-height:550px) {
+  .cpin {padding-block:102px 105px;--photo-h:68%}
+  .cap h1,.cap h2 {font-size:2.6rem}
+  .cap .eyebrow {margin-bottom:10px}
+  .cap .intro {margin-top:12px;font-size:1rem}
+  .hero-links {margin-top:20px}
+  .scroll-label {display:none}
+  .story-ui {bottom:20px}
+  .scene.phone .art {width:90%;top:50%;left:75%}
+  .phone:after {background:linear-gradient(90deg,#0d241e 30%,transparent 62%)}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes enter {from {opacity:0;transform:translateY(13px)}to {opacity:1;transform:none}}
+  .cap.changed {animation:enter .42s var(--ease)}
+  .entered {animation:enter .6s var(--ease)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(max-width:420px) {
+  .counter {display:none}
+  .progress {margin-right:0}
+  .hero-links .pill {padding-inline:16px}
+}
+@media(max-width:355px){
+  .hero-links .pill {padding-inline:10px}
+  .hero-links {gap:9px}
+  .hero-links span {font-size:.75rem}
+}
+@media(max-width:680px) and (orientation:landscape) {
+  .scene.phone .art {width:100%;left:50%;top:25%}
+  .scene.phone:after {background:linear-gradient(0deg,#0d241e 0%,transparent 40%) top/100% 56% no-repeat}
+  .cpin {padding-top:46vh;--photo-h:69vh}
+}
+@media(max-width:420px) and (max-height:640px){
+  .cpin {--photo-h:calc(var(--vh) * .54);padding-top:calc(var(--vh)*.41)}
+  .scene.phone .art {width:max(100%,calc(var(--photo-h)*1.04));top:calc(var(--photo-h)*.49)}
+  .scene:after,.scene:first-child:after {background:linear-gradient(0deg,#0d241e 0%,rgba(13,36,30,.94) 15%,transparent 43%) top/100% var(--photo-h) no-repeat}
+}
+@media(max-width:960px) and (max-height:555px) and (orientation:landscape) {
+  #hdr {position:absolute}
+  html {scroll-padding-top:0}
+}
+@media(min-width:701px) and (max-width:960px) and (orientation:landscape){
+  .hero-links {gap:14px}
+  .hero-links .pill {padding:14px 16px;gap:9px;font-size:.95rem}
+  .hero-links span {font-size:.88rem}
+  .cap h1,.cap h2 {font-size:5.85vw}
+  .cap .intro {font-size:1rem;max-width:42vw}
+  .scene.phone .art {left:75%}
+}
+@media(min-width:901px) and (orientation:portrait){
+  .scene.phone .art {width:125%;left:74%;mask-image:linear-gradient(transparent,#000 12%,#000 86%,transparent)}
+  .cap .intro {max-width:42vw}
+}
+/* The plan and its sample interactions */
+.split {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,7vw,112px);align-items:center}
+#how {background:var(--mist);outline:none;box-shadow:none}
+.try {font-size:1rem;margin:32px 0 16px;color:var(--muted)}
+.plan-tabs {display:inline-flex;align-items:stretch;padding:5px;background:var(--paper);border-radius:28px;border:1px solid var(--line);max-width:100%}
+.plan-tabs button {display:flex;justify-content:center;align-items:center;gap:7px;padding:10px clamp(10px,1.03vw,18px);font-weight:600;font-size:.96rem;border-radius:26px;color:var(--brand);min-height:46px;transition:background .2s,color .2s}
+.plan-tabs button:hover {background:var(--soft)}
+.plan-tabs button[aria-pressed=true] {background:var(--spruce);color:white}
+.plan-tabs button[aria-pressed=true] svg {color:var(--tag)}
+.sample {padding:clamp(23px,3.1vw,44px);background:var(--paper);border-radius:var(--round);box-shadow:0 24px 64px -34px #12342740,0 1px 3px #102c2510}
+.sample-head {display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sample-head span,.tiny {display:block;font-size:.95rem;color:var(--muted);font-weight:500;margin-bottom:5px}
+.mini-ring,.score-dial {background:conic-gradient(var(--brand) var(--pct,0%),var(--soft) 0);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;letter-spacing:-.035em}
+.mini-ring b,.score-dial b {width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.todo label {display:flex;gap:15px;align-items:center;padding:16px 0;min-height:54px;line-height:1.32}
+.todo li+li {border-top:1px solid var(--line)}
+.todo span {flex:1}
+.todo b {font-size:1.11rem;letter-spacing:-.02em}
+.todo small {display:block;color:var(--muted);font-size:.91rem;margin-top:4px}
+.todo img {width:60px;height:60px;object-fit:cover;border-radius:15px}
+.todo input {margin:0;flex:none;width:25px;height:25px;cursor:pointer;appearance:none;border:1.6px solid var(--muted);border-radius:50%;display:grid;place-content:center;transition:background .2s,border-color .2s}
+.todo input:checked {background:var(--spruce);border-color:var(--spruce)}
+.todo input:checked:after {content:"";width:12px;height:7px;transform:translateY(-1px) rotate(-45deg);border:solid white;border-width:0 0 2px 2px}
+.todo input:checked~span {text-decoration:line-through;color:var(--muted)}
+#tasks input {order:3}
+.score {display:flex;align-items:center;gap:16px;border-radius:19px;background:var(--mist);padding:17px;margin-top:12px;font-size:.95rem}
+.score p {color:var(--muted);font-size:.89rem;margin-top:3px;line-height:1.42}
+.score-dial {--pct:79%;width:50px;height:50px;background:conic-gradient(var(--tag) 79%,#3c665a 0);color:white}
+.score-dial b {background:var(--spruce);width:42px;height:42px;font-size:1.09rem}
+@media(max-width:1160px){
+  .plan-tabs button {padding:9px 13px}
+  .plan-tabs button svg {display:none}
+}
+/* Guide and Kiko's daily check */
+#guides .lede {max-width:56ch}
+.guide-board {display:grid;grid-template-columns:1.07fr 1fr;background:var(--mist);margin-top:44px;overflow:hidden;border-radius:var(--round)}
+.guide-shot,.chat,#soon figure,#free figure {position:relative;overflow:hidden}
+.guide-shot img,.chat>img,#soon figure img,#free img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guide-shot img {object-position:65% 65%}
+.guide-copy {padding:clamp(32px,3.8vw,54px)}
+.guide-select {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.95rem;font-weight:600;margin-top:22px}
+.guide-select select {border:1px solid var(--line);background:var(--paper);border-radius:12px;max-width:100%;height:46px;padding:0 14px;font-size:1rem}
+#variant {margin-block:14px 6px;color:var(--muted);font-size:.96rem}
+#gsteps label {font-size:1rem;line-height:1.42;padding:13px 0}
+.progress-text {margin:11px 0 19px;color:var(--brand);font-size:.9rem;font-weight:600}
+.guide-copy summary {font-size:1rem;padding-bottom:0;min-height:41px}
+.guide-copy details p {margin:12px 0 0;font-size:.96rem}
+#daily {display:grid;grid-template-columns:19fr 48fr 33fr;align-items:center;overflow:hidden;border-radius:var(--round);background:var(--deep);color:white;margin-top:24px}
+#buddy {width:100%;max-width:191px;justify-self:center;padding-left:12px}
+.daily-copy {padding:clamp(27px,3.3vw,48px) clamp(24px,3.4vw,48px) clamp(27px,3.3vw,48px) 12px}
+.daily-copy>span {font-size:.96rem;color:var(--tag);font-weight:600}
+.daily-copy h3 {margin-top:11px;font-size:clamp(1.55rem,2.2vw,2.15rem)}
+.daily-copy p {color:#d1e3dd;margin-top:12px;max-width:41ch}
+.daily-photo {width:100%;height:100%;object-fit:cover}
+.daily-controls {display:flex;gap:23px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.daily-controls .pill {min-height:45px;gap:7px;padding:12px 20px}
+.daily-controls .link {color:white}
+.daily-controls [aria-pressed=true] {background:#dcefe5}
+/* Photo features and disclosures */
+.features {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.6vw,52px);margin-top:44px}
+.features article {display:flex;flex-direction:column}
+.features figure {position:relative;overflow:hidden;isolation:isolate;border-radius:var(--round);aspect-ratio:1.36;background:var(--mist);margin-bottom:28px}
+.features figure>img {width:100%;height:100%;object-fit:cover}
+.features h3 {font-size:clamp(1.56rem,2.13vw,2.16rem)}
+.features article>p {color:var(--muted);font-size:clamp(1rem,1.32vw,1.22rem);line-height:1.5;margin:12px 0 20px;text-wrap:pretty}
+.features details {margin-top:auto;color:var(--brand)}
+.note {position:absolute;bottom:6%;left:5%;max-width:90%;background:rgba(255,255,255,.93);color:#152d26;display:flex;align-items:center;gap:15px;padding:15px 20px;border-radius:20px;box-shadow:0 8px 34px #0b261c29;backdrop-filter:blur(12px);font-size:1rem;line-height:1.26}
+.note svg {background:var(--spruce);color:white;padding:9px;width:40px;height:40px;border-radius:13px}
+.note small {display:block;color:#4c6158;font-size:.82rem;margin-bottom:4px}
+details {border-top:1px solid var(--line)}
+summary {display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:600;list-style:none;line-height:1.35;min-height:60px;padding:16px 0}
+summary::-webkit-details-marker {display:none}
+summary svg {width:22px;height:22px;margin-right:5px;transition:transform .25s var(--ease)}
+details[open] summary svg {transform:rotate(45deg) scale(.72)}
+details p {color:var(--muted);margin:0 0 23px;max-width:60ch}
+#records {padding-top:calc(var(--space)*.2)}
+#rentals {background:var(--deep);color:white;padding-block:var(--space);--muted:#d4e6de;--line:#ffffff42}
+#rentals .eyebrow {color:var(--tag)}
+#rentals .lede {margin-bottom:30px}
+#rentals summary {font-size:1.11rem;min-height:69px}
+#rentals details:last-child {border-bottom:1px solid var(--line)}
+.chat {border-radius:var(--round);min-height:560px;background:#183c32;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:.85;width:100%;max-height:730px}
+.chat>img {object-position:54% center;z-index:-2}
+.chat:after {position:absolute;content:"";inset:25% 0 0;background:linear-gradient(transparent,#04120edd);z-index:-1}
+.chat figcaption {display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:6%;width:100%}
+.chat-label {font-size:.88rem;background:#142920cc;border-radius:16px;padding:5px 12px}
+.bubble {display:flex;gap:12px;align-items:center;background:white;color:#183329;padding:14px 17px;border-radius:19px 19px 19px 4px;font-size:1rem;max-width:86%;line-height:1.32;box-shadow:0 8px 32px #0416101a}
+.bubble img {width:70px;height:66px;object-fit:cover;border-radius:10px}
+.bubble b {font-size:.85rem;display:block;margin-bottom:4px}
+.reply {align-self:flex-end;background:var(--spruce);color:white;border-radius:19px 19px 4px 19px}
+#privacy {margin-top:42px;display:flex;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:44px}
+#privacy>svg {color:var(--brand);width:53px;height:53px}
+#privacy h3 {font-size:1.4rem}
+#privacy p {color:var(--muted);margin-top:6px}
+#privacy a {margin-left:auto;flex:none}
+/* Partners, launch and help */
+#soon {background:var(--mist)}
+#soon figure {align-self:stretch;border-radius:var(--round)}
+#soon figure img {object-position:46% 50%}
+.ask-buddy {width:47px;height:auto;margin:0 -7px;flex:none}
+#soon .lede {font-size:1.18rem}
+.upcoming {margin:18px 0 6px}
+.upcoming li {display:flex;gap:20px;align-items:flex-start;padding:17px 0}
+.upcoming li+li {border-top:1px solid var(--line)}
+.upcoming svg {color:var(--brand);width:33px;height:33px}
+.upcoming h3 {font-size:1.21rem;letter-spacing:-.025em}
+.upcoming p {margin-top:6px;color:var(--muted)}
+#free {background:var(--spruce);color:#fff;position:relative;isolation:isolate;overflow:hidden;overflow:clip}
+#free .wrap {display:flex;align-items:center;min-height:clamp(520px,45vw,750px);padding-block:var(--space)}
+#free figure {position:absolute;inset:0 0 0 40%;z-index:-1}
+#free figure:after {position:absolute;content:"";inset:0;background:linear-gradient(90deg,var(--spruce),transparent 40%)}
+#free .eyebrow,#free .accent {color:var(--tag)}
+#free .eyebrow svg {fill:currentColor;stroke:none}
+#free .wrap>div {width:44%}
+#free h2 {max-width:9ch;font-size:clamp(3.8rem,6vw,6.5rem)}
+#free .lede {color:#ebf6f1;max-width:34ch;margin:24px 0 30px}
+#help .split {align-items:start;grid-template-columns:4fr 6fr}
+#help .lede {margin-top:16px}
+.faq summary {font-size:clamp(1.08rem,1.45vw,1.3rem);min-height:76px;padding-block:20px;letter-spacing:-.025em}
+.faq details:last-child {border-bottom:1px solid var(--line)}
+footer {background:#0d2821;color:white;padding-block:46px calc(38px + env(safe-area-inset-bottom))}
+.foot-row,.foot-row nav,.fine {display:flex;justify-content:space-between;align-items:center;gap:22px}
+.foot-row nav {flex-wrap:wrap;gap:8px 26px}
+.foot-row nav a {text-decoration:none;font-size:.96rem;display:flex;align-items:center;min-height:44px}
+.foot-row nav a:hover {text-decoration:underline}
+.fine {font-size:.86rem;color:#c4d7cf;border-top:1px solid #ffffff38;padding-top:26px;margin-top:32px}
+.fine span:last-child {text-align:right}
+@media(max-width:980px) {
+  .split {gap:32px}
+  .plan-tabs button {padding-inline:10px}
+  .sample {padding:26px}
+  .todo img {width:49px;height:49px}
+  .todo label {gap:11px}
+  .guide-board {grid-template-columns:4fr 6fr}
+  .guide-select select {width:100%}
+  #daily {grid-template-columns:20fr 53fr 27fr}
+  .chat {min-height:500px}
+  .note {font-size:.89rem;padding:11px 14px;gap:10px;border-radius:15px}
+  .bubble {font-size:.93rem;max-width:94%}
+  .foot-row {flex-wrap:wrap}
+  .foot-row nav {order:3;width:100%;justify-content:flex-start}
+}
+@media(max-width:790px) {
+  :root {--space:72px}
+  .wrap {max-width:590px}
+  h2 {font-size:clamp(2.16rem,8.9vw,3.2rem);letter-spacing:-.05em}
+  .eyebrow {margin-bottom:14px;font-size:.76rem}
+  .lede {margin-top:15px}
+  .split,.guide-board,.features,#help .split {grid-template-columns:1fr}
+  .split {gap:28px}
+  .plan-tabs {display:flex}
+  .plan-tabs button {flex:1;padding:10px 6px;font-size:.92rem}
+  .try {margin-top:21px}
+  .sample,.guide-copy {padding:24px 21px}
+  .sample-head {padding-bottom:16px}
+  .mini-ring {width:52px;height:52px}
+  .todo b {font-size:1rem}
+  .todo label {gap:12px;padding:15px 0}
+  .todo small {font-size:.86rem}
+  .score {padding:14px;gap:12px}
+  .score p {font-size:.83rem}
+  .score b {font-size:.92rem}
+  .features,.guide-board {margin-top:28px}
+  .guide-shot {aspect-ratio:1.6}
+  .guide-copy h3 {font-size:1.64rem}
+  .guide-select {margin-top:15px}
+  #daily {grid-template-columns:1fr 100px;gap:0;margin-top:18px}
+  .daily-photo {grid-area:1/1/2/-1;aspect-ratio:2.15;height:auto}
+  #buddy {grid-area:2/2/3/3;align-self:start;margin-top:18px;padding:0 9px 0 0}
+  .daily-copy {grid-area:2/1/3/-1;padding:24px 21px}
+  .daily-copy>span {font-size:.85rem;display:block;padding-right:70px}
+  .daily-copy h3 {font-size:1.4rem;padding-right:66px;min-height:2.35em;text-wrap:initial}
+  .daily-copy p {font-size:.99rem}
+  .daily-controls {gap:15px}
+  .daily-controls .pill,.daily-controls .link {font-size:.92rem}
+  .daily-controls .pill {padding:12px 15px}
+  .features {gap:32px}
+  .features figure {margin-bottom:21px}
+  .features h3 {text-wrap:pretty}
+  .features article>p {margin-bottom:16px}
+  #rentals summary {min-height:60px;font-size:1rem}
+  #rentals h2 br {display:none}
+  .chat {aspect-ratio:4/5;min-height:435px}
+  .bubble {padding:11px 14px;max-width:95%}
+  .bubble img {width:52px;height:58px}
+  .chat figcaption {padding:5%}
+  #privacy {display:grid;grid-template-columns:auto 1fr;align-items:start;gap:4px 14px;padding-top:28px;margin-top:17px}
+  #privacy h3 {font-size:1.22rem}
+  #privacy p {font-size:1rem}
+  #privacy a {grid-column:2;margin:0;justify-self:start}
+  #privacy>svg {width:37px;height:37px}
+  #soon figure {aspect-ratio:1.57}
+  #soon .lede {font-size:1.06rem}
+  #soon .link {font-size:.98rem}
+  .upcoming li {gap:14px}
+  .upcoming p {font-size:1rem}
+  #free .wrap {min-height:auto;padding:0 0 58px;flex-direction:column}
+  #free .wrap>div {width:100%}
+  #free h2 {max-width:13ch;font-size:clamp(2.8rem,11vw,4.5rem)}
+  #free .lede {margin:16px 0 21px}
+  #free figure {position:relative;inset:auto;aspect-ratio:1.48;order:-1;width:100vw;margin-bottom:-1px}
+  #free figure:after {background:linear-gradient(0deg,var(--spruce),transparent 42%)}
+  .faq summary {min-height:64px}
+  footer {padding-top:34px}
+  .foot-row nav {display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+  .fine {flex-direction:column;align-items:flex-start;gap:10px;margin-top:24px}
+  .fine span:last-child {text-align:left}
+}
+@media(max-width:390px) {
+  .plan-tabs button {font-size:.86rem;padding-inline:3px}
+  .sample,.guide-copy {padding:22px 16px}
+  .todo label {gap:9px}
+  .todo img {width:43px;height:46px}
+  .todo b {font-size:.955rem}
+}
+@media(max-width:350px) {
+  .daily-controls {gap:10px}
+  .daily-controls .pill {padding-inline:9px}
+  .daily-controls .link {gap:4px}
+  .score-dial {display:none}
+}
+@media(forced-colors:active){
+  .todo input {appearance:auto}
+  .pill,.plan-tabs button,.progress button:after,.round-btn,.menu {border:1px solid ButtonText}
+  .plan-tabs button[aria-pressed=true],.progress button[aria-current]:after {outline:3px solid Highlight}
+  .menu span {border:1px solid ButtonText}
+}
+/* Allow text enlargement without losing controls or cutting off contact details. */
+h1,h2,h3,p,summary,.link,.pill,.foot-row a,.cap,.bubble,.todo {overflow-wrap:anywhere}
+.link,.pill,.plan-tabs {max-width:100%}
+.plan-tabs {flex-wrap:wrap}
+.plan-tabs button {flex:1 0 auto}
+.guide-select select {height:auto;min-height:46px;padding-block:9px}
+.chat {height:auto;aspect-ratio:auto;min-height:clamp(500px,44vw,650px)}
+@media(max-width:790px){.chat{min-height:clamp(430px,110vw,620px)}}
+.bar .logo {font-size:min(1.53rem,2.45vw)}
+.bar nav a {font-size:min(.963rem,1.55vw)}
+.bar .release {font-size:min(.9375rem,1.55vw)}
+@media(max-width:900px){
+  .bar .logo {font-size:min(1.32rem,5.8vw)}
+  .bar nav a {font-size:1.18rem}
+  .bar .release {font-size:min(.82rem,3.65vw)}
+}
+@media(max-width:370px){
+  .bar .logo {font-size:min(1.1rem,5.6vw)}
+  .bar .release {font-size:min(.76rem,3.6vw)}
+}
+@media(max-width:490px){
+  .features figure {display:flex;flex-direction:column;justify-content:end;min-height:60vw;aspect-ratio:auto}
+  .features figure>img {position:absolute;inset:0;z-index:-1}
+  .features figure:has(.note) {padding-top:25vw}
+  .features .note {position:static;margin:0 5% 5%;padding:12px 14px}
+  .daily-controls {row-gap:4px}
+  .daily-controls .link {max-width:100%}
+  .foot-row .logo {font-size:min(1.35rem,7vw)}
+  .fine {overflow-wrap:anywhere}
+  .hero-links {row-gap:12px}
+}
+.upcoming .facts{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.upcoming .facts li{display:block;position:relative;padding:0 0 0 18px;border:0;font-size:.96rem;color:var(--muted);line-height:1.45}
+.upcoming .facts li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--tag)}
+#soon .partner{margin-top:clamp(34px,4vw,56px);background:var(--deep);color:#f3f6f4;border-radius:var(--round);padding:clamp(24px,3.6vw,44px);display:grid;gap:12px}
+#soon .partner h3{font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.03em;color:#fff}
+#soon .partner p{color:#cfe0d8;max-width:72ch}
+#soon .partner b{color:var(--tag)}
+#soon .partner .link{color:#fff}
+.try {display:flex;align-items:center;gap:14px;max-width:390px;min-height:88px}
+.try img {width:76px;height:auto;flex:none}
+.try b {color:var(--spruce)}
+.try p {line-height:1.4;margin-top:3px}
+#free .mail-note {font-size:.95rem;line-height:1.5;max-width:37ch;color:#e1eee8;margin-top:16px}
+#free .mail-note a {text-underline-offset:3px}
+@media(max-width:480px){.try img{width:60px}}
 </style>
-
+<noscript><style>.story-ui,.menu,.try,.mini-ring,.plan-tabs,.daily-controls,.guide-select,.progress-text{display:none!important}.cpin{padding-bottom:70px}#hdr{background:#102e27}</style></noscript>
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="MyFirstKey home">
-      <span class="draw" data-draw="house"></span><span>MyFirstKey</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#features">What it does</a>
-      <a href="#new-homes">New homes</a>
-      <a href="#rentals">Rentals and pros</a>
-      <a href="#help">Help</a>
+<body id="top">
+<a class="skip" href="#how">Skip the photo story</a>
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24"><rect x="1" y="7" width="19" height="10" rx="2"/><path d="M23 11v2M4 10h12v4H4z" fill="currentColor"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 1 1 14 0c0 5 2 6 2 7H3c0-1 2-2 2-7ZM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h11a4.5 4.5 0 1 0-1.5-8.74A6.3 6.3 0 0 0 4.2 11 4.2 4.2 0 0 0 7 19Z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-furnace" viewBox="0 0 48 48"><rect class="f" x="12" y="6" width="24" height="36" rx="2"/><line x1="12" y1="18" x2="36" y2="18"/><path d="M17 24h14M17 28h14M17 32h14"/><path d="M22 6V2M26 6V2"/><circle class="dot" cx="30" cy="12" r="2"/></symbol>
+<symbol id="i-group" viewBox="0 0 48 48"><path class="f" d="M4 22L14 13l10 9v18H4z"/><path class="f" d="M24 22l10-9 10 9v18H24z"/><path d="M11 40v-8h6v8M31 40v-8h6v8"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="i-key" viewBox="0 0 48 48"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 24a11.5 11.5 0 1 0 23 0 11.5 11.5 0 1 0-23 0m7 0a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0"/><path fill="currentColor" stroke="none" d="M22 20.5h23v7h-4v7h-6v-7h-3v4h-5v-4h-5z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C15 7 4 3 4 14a7 7 0 0 0 12 5c4-4 4-10 4-16ZM2 22 14 10"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-maple" viewBox="0 0 24 24"><path d="M12 0 9.7 4.6 7.5 3.4l1.2 7-3.1-3.3-.7 2.1L1 8.6l1.3 4.1L.6 13.5l6.3 5-.8 2.2 5.3-.8-.2 4.1h1.6l-.2-4.1 5.3.8-.8-2.2 6.3-5-1.7-.8L23 8.6l-3.9.6-.7-2.1-3.1 3.3 1.2-7-2.2 1.2Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 48 48"><path class="f" d="M24 4l16 6v11c0 10-7 18-16 22C15 39 8 31 8 21V10z"/><path d="M17 23l5 5 9-10"/></symbol>
+<symbol id="i-smoke" viewBox="0 0 48 48"><circle class="f" cx="24" cy="20" r="14"/><circle cx="24" cy="20" r="5"/><path d="M12 38c2-3 6-3 8 0M28 38c2-3 6-3 8 0"/><circle class="dot" cx="33" cy="12" r="1.5"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M4 18 20 6M9 4l3 2 3-2M9 20l3-2 3 2M4 10l3-1-1-4m14 5-3-1 1-4M4 14l3 1-1 4m14-5-3 1 1 4"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-6C12 8 4 11 3 8c0 6 5 8 9 7 0-7 3-9 9-11 0 5-2 9-9 9M7 21h10"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-tagi" viewBox="0 0 48 48"><path class="f" d="M6 8h16l20 20-14 14L8 22z"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="i-taps" viewBox="0 0 48 48"><rect class="f" x="4" y="10" width="8" height="30"/><path d="M12 22h16a6 6 0 0 1 6 6v4"/><path d="M20 22v-6M15 14h10"/><path d="M34 36v2M31 41l-1 2M37 41l1 2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 48 48"><path class="f" d="M31 5a10 10 0 0 0-9 13L7 33a4.5 4.5 0 0 0 6.4 6.4L28.4 24.5A10 10 0 0 0 42 15l-6 6-6-2-2-6 6-6z"/></symbol>
+</svg>
+<header id="hdr">
+  <div class="bar wide">
+    <a class="logo" href="#top" aria-label="MyFirstKey home"><svg aria-hidden="true" focusable="false"><use href="#i-key"/></svg> MyFirstKey</a>
+    <a class="release" href="#free" aria-label="Request a launch email">Notify me</a>
+    <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#how">How it works</a><a href="#guides">Guides</a><a href="#records">Features</a><a href="#rentals">Rentals</a><a href="#help">FAQ</a>
     </nav>
   </div>
 </header>
-
 <main>
-  <section class="hero">
+  <section id="story" aria-label="From your first key to your maintenance plan" aria-roledescription="photo story">
+    <div class="cpin">
+      <div class="scene active"><div class="art"><img src="photos/keys.webp" width="1536" height="1024" fetchpriority="high" alt="A house key with a yellow tag changes hands on the front porch."></div></div>
+      <div class="scene phone" aria-hidden="true"><div class="art">
+        <img src="photos/phone.webp" width="1536" height="1024" fetchpriority="auto" decoding="async" alt="A sample MyFirstKey screen shows three tasks for fall.">
+        <div class="screen" aria-hidden="true">
+          <div class="status">9:41<i></i><svg aria-hidden="true" focusable="false"><use href="#i-battery"/></svg></div>
+          <div class="house"><svg aria-hidden="true" focusable="false"><use href="#i-house"/></svg> 12 Maple Ridge Cres</div>
+          <div class="rating"><b>79</b><span><strong>Good</strong><small>Care score</small></span></div>
+          <strong>Up next</strong>
+          <div class="task"><svg aria-hidden="true" focusable="false"><use href="#i-furnace"/></svg> <span><b>Check furnace filter</b><small>This week</small></span></div>
+          <div class="task"><svg aria-hidden="true" focusable="false"><use href="#i-smoke"/></svg> <span><b>Test smoke alarms</b><small>This month</small></span></div>
+          <div class="task"><svg aria-hidden="true" focusable="false"><use href="#i-taps"/></svg> <span><b>Check outdoor taps</b><small>Before the first frost</small></span></div>
+          <div class="k-note"><img src="kiko/check-sm.png" alt="" width="132" height="138" fetchpriority="low"><span><b>Kiko’s daily check</b><small>Look under the sink for drips</small></span></div>
+          <div class="dock"><b>Home</b><span>Plan</span><span>Records</span><span>Account</span></div>
+        </div>
+      </div></div>
+      <div class="scene" aria-hidden="true"><div class="art" style="--pos:55% 50%"><img src="photos/tap.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="Frost coats an outdoor tap above a coiled garden hose."></div></div>
+      <div class="scene" aria-hidden="true"><div class="art" style="--pos:61% 88%"><img src="photos/basement.webp" width="1536" height="1024" fetchpriority="low" decoding="async" alt="A new filter slides into the slot beside a furnace."></div></div>
+      <div class="hero-inner wide">
+        <div id="captions">
+          <div class="cap">
+            <p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-maple"/></svg> Made for Ontario</p>
+            <h1>Know what’s next <br>for your home<span class="accent">.</span></h1>
+            <p class="intro">The MyFirstKey app builds a maintenance plan around Ontario’s seasons and shows you the next three things to do.</p>
+          </div>
+          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-house"/></svg> Sample home</p><h2>One plan<span class="accent">.</span><br>Three tasks<span class="accent">.</span></h2><p class="intro">Here’s a fall plan for an Ontario home. Check the furnace filter, test the smoke alarms and get the outdoor taps ready for frost.</p></div>
+          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-snow"/></svg> Before the first frost</p><h2>One last look<br>outside<span class="accent">.</span></h2><p class="intro">It’s easy to forget the outdoor taps. Your fall plan includes a reminder to get them ready for winter.</p></div>
+          <div class="cap" hidden><p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-furnace"/></svg> Step-by-step guides</p><h2>Which filter<br>fits here<span class="accent">?</span></h2><p class="intro">Choose your filter type. The guide shows you where to find the size and which way the new filter goes in.</p></div>
+        </div>
+        <div class="hero-links"><a class="pill down" href="#how">Try a sample plan <svg aria-hidden="true" focusable="false"><use href="#i-down"/></svg></a><span>Free for one home<small>iPhone and Android</small></span></div>
+      </div>
+      <div class="story-ui wide" role="group" aria-label="Photo story controls">
+        <div class="counter" aria-hidden="true"><b id="number">01</b><span>/</span><span>04</span></div>
+        <div class="progress" role="group" aria-label="Choose a scene">
+          <button aria-label="1. First key" data-scene="0" aria-current="step"></button>
+          <button aria-label="2. App preview" data-scene="1"></button>
+          <button aria-label="3. Outdoor taps" data-scene="2"></button>
+          <button aria-label="4. Furnace filter" data-scene="3"></button>
+        </div>
+        <div class="arrows">
+          <span class="scroll-label" aria-hidden="true">Scroll to explore <svg aria-hidden="true" focusable="false"><use href="#i-down"/></svg></span>
+          <button class="round-btn" id="prev" aria-label="Previous photo"><svg aria-hidden="true" focusable="false"><use href="#i-left"/></svg></button>
+          <button class="round-btn" id="next" aria-label="Next photo"><svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
+        </div>
+        <span id="story-status" role="status" class="sr"></span>
+      </div>
+    </div>
+  </section>
+  <section id="how" class="band" aria-labelledby="plan-title" tabindex="-1">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Your seasonal plan</p>
+        <h2 id="plan-title">One home.<br>Four seasons.</h2>
+        <p class="lede">Tell MyFirstKey about your home and its equipment. You’ll see your next three tasks and get reminders when they’re due.</p>
+        <div class="try"><img id="coach" src="kiko/hello.png" width="440" height="460" alt="" loading="lazy"><div><b id="coach-name">Meet Kiko</b><p id="tip">Pick a season, then check off a task to see your progress.</p></div></div>
+        <div class="plan-tabs" role="group" aria-label="Choose a season for the sample plan">
+          <button aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-sprout"/></svg> Spring</button>
+          <button aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-sun"/></svg> Summer</button>
+          <button aria-pressed="true"><svg aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg> Fall</button>
+          <button aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-snow"/></svg> Winter</button>
+        </div>
+      </div>
+      <div class="sample" data-reveal>
+        <div class="sample-head"><div><span id="season-name">Fall · Sample home</span><h3>Up next</h3></div><div class="mini-ring"><b id="count">0/3</b></div></div>
+        <ul class="todo" id="tasks" aria-label="Sample tasks">
+          <li><label><input type="checkbox"><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/basement.webp" alt=""><span><b>Check the furnace filter</b><small>This week</small></span></label></li>
+          <li><label><input type="checkbox"><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/alarm.webp" alt=""><span><b>Test the smoke alarms</b><small>This month</small></span></label></li>
+          <li><label><input type="checkbox"><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/tap.webp" alt=""><span><b>Check the outdoor taps</b><small>Before the first frost</small></span></label></li>
+        </ul>
+        <p class="sr" id="plan-status" role="status"></p>
+        <div class="score" id="score">
+          <div class="score-dial" aria-hidden="true"><b>79</b></div>
+          <div><b>Sample care score · 79</b><p>Based on what you’ve logged. It doesn’t replace a home inspection.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="guides" aria-labelledby="guide-title">
     <div class="wrap">
-      <div class="lead">
-        <span class="eyebrow">BUILT FOR ONTARIO HOMES</span><h1>Your home, <span>in good hands.</span></h1>
-        <p class="sub">Know what needs attention, track warranty deadlines and keep your home’s records together. One calm, organized place for everything.</p>
-        <div class="ctas">
-          <a class="btn solid" href="get.html">Get MyFirstKey</a>
-          <a class="btn" href="#features">Explore features</a>
+      <p class="eyebrow">Step-by-step guides</p>
+      <h2 id="guide-title">A guide that fits your home.</h2>
+      <p class="lede">A furnace filter can sit beside the furnace or behind a grille. Choose your setup to see the steps that fit.</p>
+      <div class="guide-board">
+        <figure class="guide-shot"><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/basement.webp" alt="A replacement filter in the metal slot beside a furnace."></figure>
+        <div class="guide-copy">
+          <p class="tiny">Sample guide</p>
+          <h3>Change a furnace filter</h3>
+          <label class="guide-select">Where’s your filter?
+            <select id="filter">
+              <option>1-inch slot</option><option>Thick media cabinet</option><option>Wall or ceiling grille</option>
+            </select>
+          </label>
+          <p id="variant">Look for a narrow slot beside the furnace.</p>
+          <ol class="todo" id="gsteps" aria-label="Furnace filter guide">
+            <li><label><input type="checkbox"><span>Check your manual and the size printed on the filter frame.</span></label></li>
+            <li><label><input type="checkbox"><span>Turn the system off before opening the slot.</span></label></li>
+            <li><label><input type="checkbox"><span>Slide the old filter out. Check the airflow arrow on the new one.</span></label></li>
+            <li><label><input type="checkbox"><span>Fit the new filter with the arrow towards the furnace. Close the cover before restarting.</span></label></li>
+          </ol>
+          <p class="progress-text" role="status" id="guide-status">0 of 4 steps complete</p>
+          <details><summary>When should I call a pro? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Pause and ask a qualified technician if the filter is wet, you spot rust or the system won’t restart. Always follow the instructions for your model.</p></details>
         </div>
-        <p class="soon">Free for homeowners. Coming soon to iPhone and Android.</p>
       </div>
-
-      <div class="product-stage v4-stage" aria-label="Illustrative MyFirstKey dashboard using sample data">
-        <img class="v4-kiko" src="kiko/hello.png" alt="Kiko, the golden key mascot"><div class="product-phone"><div class="phone-header"><span class="phone-mark">⌂</span><strong>MyFirstKey</strong><span class="phone-demo">Preview</span></div><p class="phone-kicker">YOUR HOME</p><h2>12 Maple Ridge Cres</h2><p class="phone-sub">Detached · Built 2026</p><div class="phone-seg"><b>Overview</b><span>Maintenance</span><span>Warranty</span></div><div class="phone-score"><small>YOUR MAINTENANCE SCORE</small><div class="phone-score-row"><div class="phone-ring"><strong>82</strong><small>out of 100</small></div><div><b>Good</b><p>Based on maintenance records, not an inspection.</p><span>See what counts →</span></div></div></div><div class="phone-actions"><div><span>✦</span>Ask helper</div><div><span>▣</span>Scan document</div><div><span>▤</span>My records</div></div><div class="phone-priorities"><strong>Maintenance priorities</strong><div><span class="phone-task-icon">▤</span><span><b>Change furnace filter</b><small>Due soon</small></span><span>›</span></div><div><span class="phone-task-icon">✓</span><span><b>Test smoke &amp; CO alarms</b><small>Upcoming</small></span><span>›</span></div></div><div class="phone-nav"><b>Home</b><span>Tasks</span><span>Helper</span><span>Records</span><span>More</span></div></div><p class="stage-caption">Illustrative preview · Sample home</p>
+      <div id="daily">
+        <img id="buddy" src="kiko/check.png" width="440" height="460" alt="Kiko, the golden key, with a checklist" loading="lazy" decoding="async">
+        <div class="daily-copy">
+          <span>Kiko’s daily check · Sample</span>
+          <h3 id="tq" aria-live="polite">Check the dryer lint screen.</h3>
+          <p id="tw" role="status">One small job a day. Keep a streak going and collect badges along the way.</p>
+          <div class="daily-controls"><button id="tdone" class="pill" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>Done</span></button><button id="tnext" class="link">Show another <svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button></div>
+        </div>
+        <img width="1536" height="1024" loading="lazy" decoding="async" class="daily-photo" src="photos/laundry.webp" alt="" id="daily-image">
       </div>
     </div>
   </section>
 
-  <section class="band" aria-label="Choose your workspace"><div class="wrap block"><header><span class="eyebrow">ONE APP · THREE WORKSPACES</span><h2>Made for the way you live.</h2><p>Keep the right tools close, whether you own a home, manage a rental or live in one.</p></header><div class="split v3-roles"><article class="who"><h3>Homeowners</h3><p>Maintenance plans, warranty reminders and equipment records.</p><a href="#features">Explore home care →</a></article><article class="who"><h3>Landlords</h3><p>Rent ledgers, repair requests and tenant communication.</p><a href="#rentals">Explore rental management →</a></article><article class="who"><h3>Tenants</h3><p>Report repairs, see notices and find important home information.</p><a href="#rentals">Explore tenant tools →</a></article></div></div></section>
-  <section id="features" class="band">
-    <div class="wrap block">
-      <header>
-        <h2>What MyFirstKey does</h2>
-        <p>Everything about your home in one app, written in plain language.</p>
-      </header>
+  <section class="band" id="records" aria-labelledby="record-title">
+    <div class="wrap">
+      <p class="eyebrow">Home records</p>
+      <h2 id="record-title">Your home’s paper trail.</h2>
       <div class="features">
-        <div class="feature">
-          <img class="draw" src="art/welcome_2.jpg" alt="">
-          <h3>Reminders at the right time</h3>
-          <p>Pick what your home has. MyFirstKey sets the dates for Ontario's seasons, like outdoor taps off before the frost.</p>
-        </div>
-        <div class="feature">
-          <img class="draw" src="art/empty_records.jpg" alt="">
-          <h3>Every record in one place</h3>
-          <p>Costs, bills, warranties, receipts and equipment. Bring in your hydro use with Green Button. Share a full home report when you sell.</p>
-        </div>
-        <div class="feature">
-          <img class="draw" src="kiko/thinking.png" alt="">
-          <h3>Ask Kiko when something breaks</h3>
-          <p>Describe it or add a photo. Get do-it-yourself steps, a warranty check, or the right trade. Gas smells and floods get safety steps right away.</p>
-        </div>
-        <div class="feature">
-          <img class="draw" src="art/season_winter.jpg" alt="">
-          <h3>Weather alerts</h3>
-          <p>Environment Canada warnings for your home's area, with what to do about them, like clearing snow off vents.</p>
-        </div>
-        <div class="feature">
-          <img class="draw" src="art/mainvalve.jpg" alt="">
-          <h3>Emergency info</h3>
-          <p>Where the water, gas and electrical shut-offs are, with photos. Your tenants and family can see it too.</p>
-        </div>
-        <div class="feature">
-          <img class="draw" src="art/recall.jpg" alt="">
-          <h3>A score for your house</h3>
-          <p>One number for how your home is doing, and the few things that would raise it.</p>
-        </div>
+        <article>
+          <figure>
+            <img width="1536" height="1024" loading="lazy" decoding="async" src="photos/receipt.webp" alt="A homeowner photographs a dishwasher receipt and warranty.">
+            <figcaption class="note"><svg aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> <span><small>Sample reminder</small><b>Dishwasher warranty ends in 14 days</b></span></figcaption>
+          </figure>
+          <h3>Keep the receipt. Get a reminder.</h3>
+          <p>Save a photo of your receipt and warranty together. MyFirstKey reminds you before the warranty runs out.</p>
+          <details>
+            <summary>What else can I keep? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+            <p>Keep manuals, maintenance history and equipment details with your bills. Import a Green Button file from your utility or put together a home report when you sell.</p>
+          </details>
+        </article>
+        <article id="newbuild">
+          <figure><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/walkthrough.webp" alt="Two new homeowners make notes during a walk-through."></figure>
+          <h3>Just moved into a new build?</h3>
+          <p>Add your possession date for warranty reminders. Use the room-by-room checklist to keep photos and notes together.</p>
+          <details>
+            <summary>How do Tarion reminders work? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+            <p>MyFirstKey helps you keep track of reporting dates. The checklist is a guide. Confirm your home’s deadlines and submit any forms through Tarion MyHome.</p>
+          </details>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="year">
-    <div class="wrap block">
-      <header>
-        <h2>Your Ontario year</h2>
-        <p>A taste of what MyFirstKey reminds you about. Your plan depends on what your home has.</p>
-      </header>
-      <div class="seasons">
-        <div class="season">
-          <h3>Winter <small>Dec to Feb</small></h3>
-          <ul>
-            <li><span class="draw" data-draw="furnace"></span><div><b>Change furnace filter</b><span>Every 3 months</span></div></li>
-            <li><span class="draw" data-draw="hrv"></span><div><b>Clean HRV filters</b><span>Every 3 months</span></div></li>
-            <li><span class="draw" data-draw="sump"></span><div><b>Test sump pump</b><span>Every 3 months</span></div></li>
-            <li><span class="draw" data-draw="smoke"></span><div><b>Test smoke and CO alarms</b><span>Every month</span></div></li>
-          </ul>
-        </div>
-        <div class="season">
-          <h3>Spring <small>Mar to May</small></h3>
-          <ul>
-            <li><span class="draw" data-draw="taps"></span><div><b>Outdoor taps back on</b><span class="when">Apr 20</span></div></li>
-            <li><span class="draw" data-draw="ac"></span><div><b>AC service</b><span class="when">May 1</span></div></li>
-            <li><span class="draw" data-draw="roof"></span><div><b>Inspect roof and shingles</b><span class="when">May 15</span></div></li>
-            <li><span class="draw" data-draw="sump"></span><div><b>Test sump pump</b><span>Before the spring melt</span></div></li>
-          </ul>
-        </div>
-        <div class="season">
-          <h3>Summer <small>Jun to Aug</small></h3>
-          <ul>
-            <li><span class="draw" data-draw="deck"></span><div><b>Seal the deck</b><span>Every 2 years</span></div></li>
-            <li><span class="draw" data-draw="dryer"></span><div><b>Clean dryer vent</b><span>Twice a year</span></div></li>
-            <li><span class="draw" data-draw="windows"></span><div><b>Re-caulk windows and doors</b><span>Every 2 years</span></div></li>
-            <li><span class="draw" data-draw="heater"></span><div><b>Flush water heater</b><span>Once a year</span></div></li>
-          </ul>
-        </div>
-        <div class="season">
-          <h3>Fall <small>Sep to Nov</small></h3>
-          <ul>
-            <li><span class="draw" data-draw="furnace"></span><div><b>Furnace tune-up</b><span class="when">Sep 15</span></div></li>
-            <li><span class="draw" data-draw="taps"></span><div><b>Shut off and drain outdoor taps</b><span class="when">Oct 20</span></div></li>
-            <li><span class="draw" data-draw="gutters"></span><div><b>Clean gutters and downspouts</b><span>Twice a year</span></div></li>
-            <li><span class="draw" data-draw="smoke"></span><div><b>Test smoke and CO alarms</b><span>Every month</span></div></li>
-          </ul>
-        </div>
+  <section id="rentals" aria-labelledby="rental-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">For landlords and tenants</p>
+        <h2 id="rental-title">A repair starts <br>with a photo.</h2>
+        <p class="lede">A tenant spots a leak and sends a repair request. The landlord can see the photo, reply and send an entry notice in the same app.</p>
+        <details><summary>Messages and entry notices <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Keep messages, photos and PDFs with the rental. Landlords can send a notice with the reason for entry, date and time.</p></details>
+        <details><summary>Rent and receipts <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Tenants can mark rent paid. When the landlord confirms, the app creates a receipt. The payment itself happens outside MyFirstKey.</p></details>
+        <details><summary>Inviting a tenant <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>A landlord sends a one-time code. Once connected, a tenant can see shared tasks and emergency details. The landlord’s personal bills stay separate.</p></details>
+      </div>
+      <figure class="chat" data-reveal>
+        <img width="1536" height="1024" loading="lazy" decoding="async" src="photos/leak.webp" alt="A tenant takes a photo of a drip under the sink.">
+        <figcaption>
+          <span class="chat-label">Sample conversation</span>
+          <div class="bubble"><img src="photos/leak-chat.webp" alt="" width="600" height="435" loading="lazy"><div><b>Tenant</b><p>There’s a leak under the kitchen sink.</p></div></div>
+          <div class="bubble reply"><div><b>Landlord</b><p>Thanks for the photo. Is Thursday morning good for the repair?</p></div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="sos" class="band" aria-labelledby="ready-title">
+    <div class="wrap">
+      <p class="eyebrow">Emergencies and weather</p>
+      <h2 id="ready-title">Before the next storm.</h2>
+      <div class="features">
+        <article>
+          <figure><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/shutoff.webp" alt="The red handle of a main water shut-off beside a water meter."></figure>
+          <h3>Where’s the water shut-off?</h3>
+          <p>Save photos of your shut-offs and electrical panel with notes on where to find them. You can look them up even when you’re offline.</p>
+        </article>
+        <article>
+          <figure>
+            <img width="1536" height="1024" loading="lazy" decoding="async" src="photos/storm.webp" alt="Ice on the trees outside a living room window at dusk.">
+            <figcaption class="note"><svg aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg> <span><small>Sample weather alert</small><b>Freezing rain warning</b></span></figcaption>
+          </figure>
+          <h3>Get a heads-up about weather.</h3>
+          <p>See weather alerts for your part of Ontario and what to check around the house. Emergency steps are saved on your phone, so they work offline.</p>
+        </article>
+      </div>
+      <div id="privacy"><svg aria-hidden="true" focusable="false"><use href="#i-shield"/></svg> <div><h3>You control what you share.</h3><p>Your records are stored in Canada. You can add two-step sign-in and an app lock.</p></div><a href="privacy.html" class="link">Privacy policy <svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a></div>
+    </div>
+  </section>
+
+  <section id="soon" class="band" aria-labelledby="next-title">
+    <div class="wrap split">
+      <figure><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/pro.webp" alt="A local technician checks a furnace."></figure>
+      <div>
+        <p class="eyebrow">Coming soon</p>
+        <h2 id="next-title">Help closer to home.</h2>
+        <p class="lede">We’ll turn on these four features once our launch partners are ready.</p>
+        <ul class="upcoming">
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg> <div><h3>Local pro booking</h3><p>Request a visit, agree on a time and keep the invoice with the job.</p>
+            <ul class="facts">
+              <li>Each pro’s licence and insurance are checked before they’re listed.</li>
+              <li>Pick “as soon as possible” or a time that suits you. The pro confirms or suggests another time.</li>
+              <li>See when they’re on the way. The invoice, with HST, is saved with the job.</li>
+              <li>Landlords can book straight from a tenant’s repair request.</li>
+              <li>Your address goes only to the pro you book.</li>
+            </ul></div></li>
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-tagi"/></svg> <div><h3>Local store deals</h3><p>Find offers on supplies like furnace filters and show your coupon in store.</p>
+            <ul class="facts">
+              <li>Tap “Get coupon” for a code to show at the store.</li>
+              <li>Every deal shows when it ends.</li>
+              <li>Stores never see your name or address.</li>
+            </ul></div></li>
+          <li><svg aria-hidden="true" focusable="false"><use href="#i-group"/></svg> <div><h3>Neighbour group jobs</h3><p>Team up with neighbours to book the same job on your street.</p></div></li>
+          <li><img class="ask-buddy" src="kiko/thinking.png" width="440" height="460" loading="lazy" alt=""><div><h3>Ask Kiko</h3><p>Describe a problem or add a photo to ask the AI helper where to start.</p></div></li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <section id="new-homes" class="band">
-    <div class="wrap block">
-      <header>
-        <h2>Bought a new build?</h2>
-        <p>Ontario's new-home warranty from Tarion has deadlines that are easy to miss. Add your possession date and MyFirstKey reminds you before each form closes.</p>
-      </header>
-      <ol class="tarion">
-        <li><h3>Initial &amp; mid-year</h3><p>Track early warranty submission windows.</p></li>
-        <li><h3>Year-end &amp; second year</h3><p>Keep your records ready for applicable deadlines.</p></li>
-        <li><h3>Major structural defects</h3><p>Track applicable coverage through year seven.</p></li>
-      </ol>
-      <p style="color: var(--muted); max-width: 60ch;">Save photos and correspondence as you find issues. Coverage and deadlines depend on your home and warranty start date; always confirm in Tarion MyHome.</p>
+    <div class="wrap partner">
+      <h3>Run a trade or a store?</h3>
+      <p><b>Pros:</b> get bookings from homeowners and landlords nearby. Add your licence, like TSSA G2, 306A or 309A, and the towns you serve. Then confirm jobs, share when you’re on the way and send invoices from your phone.</p>
+      <p><b>Stores:</b> post deals for your area with an end date, and see how many coupon codes were used.</p>
+      <p>Sign up now in the app under <b>Account, then For pros and stores</b>. Listings go live when bookings open, after we check your details.</p>
+      <a class="link" href="mailto:support@myfirstkey.ca?subject=MyFirstKey%20launch%20partners">Ask about becoming a partner <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 
-  <section id="rentals">
-    <div class="wrap block">
-      <header>
-        <h2>For landlords, tenants and local pros</h2>
-        <p>One place for the people who look after a home.</p>
-      </header>
-      <div class="split">
-        <div class="who">
-          <span class="draw" data-draw="house"></span>
-          <h3>Landlords</h3>
-          <ul>
-            <li>Invite tenants with a code</li>
-            <li>Get repair requests with photos</li>
-            <li>Send entry notices with at least 24 hours' warning, between 8 a.m. and 8 p.m., as Ontario's rules require</li>
-            <li>Message tenants and give them simple tasks</li>
-          </ul>
-        </div>
-        <div class="who">
-          <span class="draw" data-draw="key"></span>
-          <h3>Tenants</h3>
-          <ul>
-            <li>Join with the code from your landlord</li>
-            <li>Send a repair request with a photo</li>
-            <li>See notices, messages and where the shut-offs are</li>
-            <li>Ask the helper what to try before calling</li>
-          </ul>
-        </div>
-        <div class="who" id="pros">
-          <span class="draw" data-draw="wrench"></span>
-          <h3>Pros and stores</h3>
-          <ul>
-            <li>Pros get bookings from homeowners nearby</li>
-            <li>Send "on the way" updates and invoices with HST</li>
-            <li>Stores post deals and redeem coupon codes in store</li>
-            <li>We check licence details before a pro is listed</li>
-          </ul>
-        </div>
+  <section id="free" aria-labelledby="launch-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#i-maple"/></svg> MyFirstKey</p>
+        <h2 id="launch-title">Free for one home<span class="accent">.</span></h2>
+        <p class="lede">Coming soon to iPhone and Android for homeowners, landlords and tenants in Ontario.</p>
+        <a href="mailto:support@myfirstkey.ca?subject=MyFirstKey%20launch%20alert&amp;body=Please%20email%20me%20once%20when%20MyFirstKey%20launches%20in%20Ontario.%20Thank%20you!" class="pill">Request a launch email <svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></a>
+        <p class="mail-note">Send the draft in your mail app to request one launch alert. You can also email support@myfirstkey.ca directly.</p>
       </div>
-      <div class="join">
-        <h3>Run a trade or a store?</h3>
-        <p>Sign up in the MyFirstKey app under Account, then Business. Tell us your trade, the towns you serve and your licence, for example TSSA gas, 306A plumber or 309A electrician.</p>
+      <figure><img width="1536" height="1024" loading="lazy" decoding="async" src="photos/couple.webp" alt="A couple sharing coffee on the steps of their new home."></figure>
+    </div>
+  </section>
+
+  <section id="help" class="band" aria-labelledby="faq-title">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions?</h2>
+        <p class="lede">We’re here to help.</p>
+        <a class="link" href="mailto:support@myfirstkey.ca">support@myfirstkey.ca <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <section id="sos" class="band">
-    <div class="wrap block">
-      <div class="sos">
-        <header style="display: grid; gap: 10px;">
-          <h2>Ready for the bad day</h2>
-          <p style="color: var(--muted); font-size: 1.1rem;">Save where the main water shut-off, gas shut-off and electrical panel are, with a photo of each. Anyone in the home can find them fast.</p>
-        </header>
-        <div class="alert">
-          <h3>Smell gas, fire or a CO alarm?</h3>
-          <p>Get everyone out first. Then call 911, and your gas company, from outside. MyFirstKey helps you prepare. It doesn't replace 911.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="privacy">
-    <div class="wrap block">
-      <header>
-        <h2>Your information stays yours</h2>
-      </header>
-      <ul class="promise">
-        <li><span>Stored in Canada, in Montréal, and encrypted.</span></li>
-        <li><span>Never sold. No ads, and no tracking across other apps.</span></li>
-        <li><span>Stores never see your name or address.</span></li>
-        <li><span>A pro sees your address only for a job you book with them.</span></li>
-        <li><span>Photos lose their location data before they leave your phone.</span></li>
-        <li><span>Delete your account in the app at any time.</span></li>
-      </ul>
-      <p><a href="privacy.html">Read the full privacy policy</a></p>
-    </div>
-  </section>
-
-  <section id="buddies"><div class="wrap block"><header><span class="eyebrow">LITTLE HABITS, BIG DIFFERENCE</span><h2>Meet Kiko, your first key.</h2><p>A friendly companion for daily home care. A little encouragement, without pressure.</p></header><div class="v3-buddy"><article><img src="kiko/hello.png" alt="Kiko waving hello"><h3>Say hello</h3><p>Start your daily check.</p></article><article><img src="kiko/thinking.png" alt="Kiko thinking"><h3>Ask Kiko</h3><p>Find the right next step.</p></article><article><img src="kiko/party.png" alt="Kiko jumping with joy"><h3>Celebrate progress</h3><p>Every completed check counts.</p></article></div></div></section>
-  <section id="help" class="band">
-    <div class="wrap block">
-      <header>
-        <h2>Help</h2>
-      </header>
       <div class="faq">
-        <details>
-          <summary>Is MyFirstKey free?</summary>
-          <p>Yes, for homeowners. Plans for landlords with several homes and for property managers are coming. You'll always see the price before you pay anything.</p>
-        </details>
-        <details>
-          <summary>When can I get it?</summary>
-          <p>MyFirstKey is coming soon to the App Store and Google Play.</p>
-        </details>
-        <details>
-          <summary>I forgot my password.</summary>
-          <p>On the sign-in screen, tap "Forgot password?". We email you a 6-digit code to set a new one.</p>
-        </details>
-        <details>
-          <summary>My tenant's invite code doesn't work.</summary>
-          <p>Each code works once. Ask your landlord to send a new invite from the Tenants tab.</p>
-        </details>
-        <details>
-          <summary>I'm not getting reminders.</summary>
-          <p>Check that notifications for MyFirstKey are on in your phone's settings. You can also pick a maintenance day in the app, so reminders come on the day that suits you.</p>
-        </details>
-        <details>
-          <summary>How do I delete my account?</summary>
-          <p>In the app, go to Account, then Privacy &amp; security, then Delete my account. <a href="delete-account.html">See what gets deleted</a>.</p>
-        </details>
-      </div>
-      <div style="display: grid; gap: 6px;">
-        <h3>Contact us</h3>
-        <p id="contact">Email <a class="contact" href="mailto:support@myfirstkey.ca">support@myfirstkey.ca</a>.</p>
+        <details><summary>When can I get MyFirstKey? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>MyFirstKey is coming soon to iPhone and Android. It’s free for one home. Check the <a href="get.html">launch page</a> for availability.</p></details>
+        <details><summary>Is it just for first-time buyers? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>No. Whether you’ve just moved in or have lived there for years, the plan is based on your home. Landlords and tenants can also manage repairs, notices and rent records.</p></details>
+        <details><summary>How does the care score work? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>It reflects the tasks you’ve logged. As you add records, it has more information to work with. It doesn’t rate the condition or value of your home.</p></details>
+        <details><summary>Can I check for equipment recalls? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>MyFirstKey checks your saved equipment against Health Canada recalls. Keep the model details in your home records up to date.</p></details>
+        <details><summary>Can I change my reminder day? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Yes. Choose a maintenance day in the app. If a reminder doesn’t arrive, check that notifications are on for MyFirstKey in your phone settings.</p></details>
+        <details><summary>What if my tenant invite code doesn’t work? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Each code works once. Ask your landlord to send a new one from the Tenants screen.</p></details>
+        <details><summary>How do I reset my password? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Choose “Forgot password?” on the sign-in screen. You’ll get a six-digit code by email to set a new password in the app.</p></details>
+        <details><summary>How do I delete my account? <svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>In the app, go to Account, then Privacy &amp; security and choose Delete my account. <a href="delete-account.html">See what gets deleted</a>.</p></details>
       </div>
     </div>
   </section>
 </main>
-
-<footer class="foot">
+<footer>
   <div class="wrap">
-    <nav aria-label="Site">
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">Terms of use</a>
-      <a href="delete-account.html">Delete your account</a>
-      <a href="#help">Help</a>
-    </nav>
-    <p>MyFirstKey is not part of, or endorsed by, Tarion, Environment Canada or any utility.</p>
-    <p>© 2026 MyFirstKey · Made in Ontario</p>
+    <div class="foot-row">
+      <a class="logo" href="#top"><svg aria-hidden="true" focusable="false"><use href="#i-key"/></svg> MyFirstKey</a>
+      <nav aria-label="Footer"><a href="get.html">Coming soon</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="delete-account.html">Delete account</a><a href="mailto:support@myfirstkey.ca">Contact</a></nav>
+      <a class="round-btn" href="#top" aria-label="Back to top"><svg aria-hidden="true" focusable="false"><use href="#i-up"/></svg></a>
+    </div>
+    <div class="fine"><span>© 2026 MyFirstKey. Made in Ontario.</span><span>MyFirstKey is independent of Tarion, Environment Canada, Health Canada and utilities.</span></div>
   </div>
 </footer>
-
 <script>
-  // The app's line drawings, on a 48 by 48 grid. Lines use the text colour; ".f" is the soft fill.
-  const D = {
-    house: '<path d="M6 22L24 7l18 15"/><path class="f" d="M10 19v23h28V19"/><rect x="20" y="28" width="8" height="14"/><rect x="14" y="23" width="5" height="5"/><rect x="29" y="23" width="5" height="5"/>',
-    furnace: '<rect class="f" x="12" y="6" width="24" height="36" rx="2"/><line x1="12" y1="18" x2="36" y2="18"/><path d="M17 24h14M17 28h14M17 32h14"/><path d="M22 6V2M26 6V2"/><circle class="dot" cx="30" cy="12" r="2"/>',
-    hrv: '<rect class="f" x="8" y="14" width="32" height="22" rx="2"/><circle cx="18" cy="25" r="5"/><circle cx="30" cy="25" r="5"/><path d="M18 14V6M30 14V6M18 36v6M30 36v6"/>',
-    sump: '<path d="M6 20h36"/><path class="f" d="M12 20v20h24V20"/><path d="M14 32c3-2 5 2 8 0s5 2 8 0 3-1 4 0"/><rect x="20" y="10" width="8" height="16" rx="2"/><path d="M24 10V4h10"/>',
-    heater: '<rect class="f" x="13" y="8" width="22" height="34" rx="11"/><path d="M19 4v6M29 4v6"/><path d="M24 22c-3 4-3 7 0 8 3-1 3-4 0-8z"/><path d="M17 42v3M31 42v3"/>',
-    taps: '<rect class="f" x="4" y="10" width="8" height="30"/><path d="M12 22h16a6 6 0 0 1 6 6v4"/><path d="M20 22v-6M15 14h10"/><path d="M34 36v2M31 41l-1 2M37 41l1 2"/>',
-    gutters: '<path d="M4 22L24 8l20 14"/><path class="f" d="M6 24h36v4a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M36 31v13M32 44h8"/><path d="M14 36v2M18 39v2"/>',
-    dryer: '<rect class="f" x="9" y="6" width="30" height="36" rx="3"/><path d="M9 14h30"/><circle cx="24" cy="28" r="9"/><path d="M20 27c2-2 6 2 8 0"/><circle class="dot" cx="15" cy="10" r="1.5"/><circle class="dot" cx="20" cy="10" r="1.5"/>',
-    smoke: '<circle class="f" cx="24" cy="20" r="14"/><circle cx="24" cy="20" r="5"/><path d="M12 38c2-3 6-3 8 0M28 38c2-3 6-3 8 0"/><circle class="dot" cx="33" cy="12" r="1.5"/>',
-    ac: '<rect class="f" x="6" y="10" width="36" height="28" rx="3"/><circle cx="22" cy="24" r="9"/><path d="M22 15v18M13 24h18M16 18l12 12M28 18L16 30"/><path d="M36 16v16"/><path d="M10 38v4M38 38v4"/>',
-    deck: '<path d="M4 30h40"/><rect class="f" x="6" y="30" width="36" height="6"/><path d="M10 36v8M38 36v8M24 36v8"/><path d="M8 30V16M16 30V16M24 30V16M32 30V16M40 30V16M6 16h36"/>',
-    roof: '<path class="f" d="M4 26L24 8l20 18"/><path d="M10 21h6M14 17h6M28 17h6M32 21h6M20 13h8"/><path d="M10 26v16h28V26"/><path d="M34 14V6h4v12"/>',
-    windows: '<rect class="f" x="8" y="6" width="32" height="34" rx="1"/><path d="M24 6v34M8 23h32"/><path d="M4 42h40"/><path d="M13 11l5 5M29 11l5 5"/>',
-    calendar: '<rect class="f" x="6" y="9" width="36" height="33" rx="3"/><path d="M6 18h36M15 5v8M33 5v8"/><path d="M14 26h4M22 26h4M30 26h4M14 33h4M22 33h4"/><path d="M29 33l3 3 6-7"/>',
-    doc: '<path class="f" d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9"/><path d="M16 22h16M16 28h16M16 34h10"/>',
-    ask: '<path class="f" d="M8 8h32a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H22l-9 8v-8H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path d="M19 17a5 5 0 1 1 6 5c-1 .4-1 1-1 2.5"/><circle class="dot" cx="24" cy="29" r="1.6"/>',
-    weather: '<circle class="sun" cx="30" cy="16" r="7"/><path class="ray" d="M30 4v3M41 16h3M38 8l2-2M19 8l2 2"/><path class="f" transform="translate(-2 4)" d="M14 36a8 8 0 0 1 0-16 11 11 0 0 1 21-2 8 8 0 0 1 1 16z"/>',
-    valve: '<circle class="f" cx="24" cy="17" r="12"/><path d="M24 5v24M12 17h24M15.5 8.5l17 17M32.5 8.5l-17 17"/><circle cx="24" cy="17" r="3"/><path d="M24 29v5M6 38h36M6 44h36M6 38v6M42 38v6"/>',
-    gauge: '<path class="f" d="M6 36a18 18 0 0 1 36 0z"/><path d="M24 36l9-11"/><circle class="dot" cx="24" cy="36" r="2.5"/><path d="M9 30l-2-1M39 30l2-1M13 21l-1.5-1.5M35 21l1.5-1.5M24 16v-2"/>',
-    key: '<circle class="f" cx="15" cy="24" r="10"/><circle cx="15" cy="24" r="3.5"/><path d="M25 24h18M36 24v6M42 24v5"/>',
-    wrench: '<path class="f" d="M31 5a10 10 0 0 0-9 13L7 33a4.5 4.5 0 0 0 6.4 6.4L28.4 24.5A10 10 0 0 0 42 15l-6 6-6-2-2-6 6-6z"/>'
-  };
-  document.querySelectorAll('[data-draw]').forEach((el) => {
-    const d = D[el.dataset.draw];
-    if (d) el.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + d + '</svg>';
-  });
-</script>
+(() => {
+  'use strict';
+  const $ = sel => document.querySelector(sel);
+  const all = sel => [...document.querySelectorAll(sel)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 900px)');
+  const header = $('#hdr'), menu = $('.menu'), nav = $('#navigation');
+  const story = $('#story'), stage = $('.cpin'), photos = all('.scene');
+  const caps = all('.cap'), marks = all('[data-scene]');
+  const first = caps[0];
+  const links = all('#navigation a');
+  const sections = links.map(link => $(link.hash));
+  const counter = $('#number'), storyStatus = $('#story-status');
+  let activeLink = -1, current = 0, distance = 0, frame = 0, pinned = false;
+  const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
+  // No automatic playback. Normal page scroll, arrows and swipe share a scene index.
+  function paint(index, announce = false) {
+    if (index === current) return;
+    photos[current].classList.remove('active');
+    photos[current].setAttribute('aria-hidden','true');
+    marks[current].removeAttribute('aria-current');
+    // Keep the page title available to readers even after the opening scene.
+    if (current === 0) first.classList.add('sr');
+    else caps[current].hidden = true;
+    current = index;
+    if (current === 0) first.classList.remove('sr');
+    const cap = caps[current];
+    cap.hidden = false;
+    photos[current].classList.add('active');
+    photos[current].removeAttribute('aria-hidden');
+    marks[current].setAttribute('aria-current','step');
+    counter.textContent = String(current+1).padStart(2,'0');
+    cap.classList.add('changed');
+    if (announce) {
+      storyStatus.textContent = (current+1) + ' of ' + photos.length + '. ' +
+        cap.querySelector('h1,h2').innerText.replace(/\n/g,' ') + ' ' + cap.querySelector('.intro').textContent;
+    }
+    checkFit();
+  }
+  function select(index) {
+    const target = (index + photos.length) % photos.length;
+    paint(target, true);
+    if (pinned) window.scrollTo({top: Math.round(distance * target / (photos.length-1)), behavior:'instant'});
+  }
+  marks.forEach((mark,i) => mark.addEventListener('click',() => select(i)));
+  $('#prev').addEventListener('click',() => select(current-1));
+  $('#next').addEventListener('click',() => select(current+1));
+  $('.story-ui').addEventListener('keydown', e => {
+    const keys = {ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:photos.length-1};
+    if (!(e.key in keys) || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    select(keys[e.key]);
+    if (e.target.hasAttribute('data-scene')) marks[current].focus({preventScroll:true});
+  });
+  let touch;
+  stage.addEventListener('touchstart',e => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
+  },{passive:true});
+  stage.addEventListener('touchend',e => {
+    if (!touch || e.touches.length) return;
+    const x = e.changedTouches[0].clientX - touch.clientX;
+    const y = e.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(x) > 52 && Math.abs(x) > 2*Math.abs(y)) select(current + (x<0 ? 1 : -1));
+    touch = null;
+  },{passive:true});
+
+  // Release the sticky layout for short screens, magnified text and reduced motion.
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--vh);pointer-events:none';
+  stage.append(probe);
+  function measure() {
+    const height = probe.offsetHeight;
+    pinned = !reduce.matches && height >= 620 && stage.offsetHeight <= height + 2;
+    story.classList.toggle('pinned',pinned);
+    distance = Math.max(0, story.offsetHeight - stage.offsetHeight);
+    $('.scroll-label').hidden = !pinned;
+    requestUpdate();
+  }
+  function checkFit() {
+    if (pinned && stage.offsetHeight > probe.offsetHeight + 2) measure();
+  }
+  function update() {
+    frame = 0;
+    const bottom = story.getBoundingClientRect().bottom;
+    const threshold = header.offsetHeight;
+    header.classList.toggle('solid', window.scrollY > distance + 28);
+    if (pinned && distance > 0 && bottom > 0) {
+      paint(clamp(Math.round(window.scrollY / distance * (photos.length-1)),0,photos.length-1));
+    }
+    let active = -1;
+    if (bottom <= threshold + 40) {
+      sections.forEach((section,i) => {
+        const r = section.getBoundingClientRect();
+        if (r.top <= threshold+60 && r.bottom > threshold+60) active = i;
+      });
+    }
+    if (active !== activeLink) {
+      links[activeLink]?.removeAttribute('aria-current');
+      links[active]?.setAttribute('aria-current','location');
+      activeLink = active;
+    }
+  }
+  function requestUpdate() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  addEventListener('scroll',requestUpdate,{passive:true});
+  addEventListener('resize',measure,{passive:true});
+  addEventListener('pageshow',measure);
+  reduce.addEventListener('change',measure);
+  if ('ResizeObserver' in window) new ResizeObserver(checkFit).observe(stage);
+  measure();
+
+  // A disclosure menu, with Escape and focus return, stays out of the tab order when shut.
+  function setMenu(open) {
+    header.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  const isOpen = () => header.classList.contains('open');
+  menu.addEventListener('click',() => setMenu(!isOpen()));
+  const release = $('.release');
+  function orderNav() {
+    setMenu(false);
+    if (narrow.matches) menu.before(release); else nav.after(release);
+  }
+  orderNav();
+  narrow.addEventListener('change',orderNav);
+  document.addEventListener('keydown',e => {
+    if (e.key === 'Escape' && isOpen()) { setMenu(false); menu.focus({preventScroll:true}); }
+  });
+  document.addEventListener('focusin',e => { if (!header.contains(e.target)) setMenu(false); });
+  document.addEventListener('click',e => {
+    if (!menu.contains(e.target)) setMenu(false);
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (a.hash === '#top') select(0);
+    const section = document.getElementById(a.hash.slice(1));
+    if (!section) return;
+    section.setAttribute('tabindex','-1');
+    section.focus({preventScroll:true});
+  });
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add('entered');
+        reveal.unobserve(entry.target);
+      }
+    },{threshold:.15});
+    all('[data-reveal]').forEach(el => reveal.observe(el));
+  }
+
+  // Examples are local to the tab. Nothing is submitted or saved to an account.
+  const seasons = all('.plan-tabs button'), tasks = all('#tasks li');
+  const states = seasons.map(() => [false,false,false]);
+  const taskData = [
+    [['Look for winter damage','Around the house','walkthrough'],['Check the eavestroughs','After the thaw','roof'],['Review your shut-off photos','This month','shutoff']],
+    [['Check the outdoor taps','This week','tap'],['Check the dryer lint screen','Today','laundry'],['Look under the sink for drips','This month','leak']],
+    tasks.map(li => [li.querySelector('b').textContent,li.querySelector('small').textContent,li.querySelector('img').getAttribute('src').split('/')[1].split('.')[0]]),
+    [['Check the furnace filter','This week','basement'],['Look for drafts at the door','On a cold day','door'],['Test the smoke alarms','This month','alarm']]
+  ];
+  let season = 2;
+  const seasonName = () => seasons[season].textContent.trim();
+  function planProgress(changed) {
+    const count = states[season].filter(Boolean).length;
+    $('#coach').src = 'kiko/' + (count===3 ? 'party' : count ? 'check' : season===3 ? 'winter' : 'hello') + '.png';
+    $('#coach-name').textContent = count===3 ? 'All done for '+seasonName().toLowerCase()+'!' : count ? 'Kiko’s next pick' : 'Meet Kiko';
+    $('#tip').textContent = count===3 ? 'Try another season to see what changes.' : count ? taskData[season][states[season].indexOf(false)][0]+'.' : 'Pick a season, then check off a task to see your progress.';
+    $('#count').textContent = count + '/3';
+    $('.mini-ring').style.setProperty('--pct',(100*count/3)+'%');
+    $('#plan-status').textContent = seasonName()+'. '+count+' of 3 complete. '+
+      (changed?taskData[season].map(t=>t[0]).join('. '):'');
+  }
+  seasons.forEach((button,idx) => button.addEventListener('click',() => {
+    season = idx;
+    seasons.forEach((b,i) => b.setAttribute('aria-pressed', String(i === idx)));
+    $('#season-name').textContent = seasonName()+' · Sample home';
+    tasks.forEach((li,i) => {
+      const [name,time,photo] = taskData[idx][i];
+      li.querySelector('b').textContent = name;
+      li.querySelector('small').textContent = time;
+      li.querySelector('img').src = 'photos/'+photo+'.webp';
+      li.querySelector('input').checked = states[idx][i];
+    });
+    planProgress(true);
+  }));
+  tasks.forEach((li,i) => li.querySelector('input').addEventListener('change',e => {
+    states[season][i] = e.target.checked;
+    planProgress(false);
+  }));
+
+  const filter = $('#filter'), steps = all('#gsteps label');
+  const guides = [
+    [$('#variant').textContent,...steps.map(s => s.querySelector('span').textContent)],
+    ['Look for a deep filter cabinet beside the furnace.',
+      'Check the cabinet model and filter instructions.',
+      'Turn the system off and open the cabinet.',
+      'Match the replacement to the old filter and check the airflow arrow.',
+      'Seat the filter in the tracks and secure the door before restarting.'],
+    ['Look for a return-air grille with clips or screws.',
+      'Check your system’s instructions and the grille location.',
+      'Turn the system off and support the grille as you open it.',
+      'Match the size and point the airflow arrow into the duct.',
+      'Close and secure the grille before restarting.']
+  ];
+  const checks = guides.map(() => steps.map(() => false));
+  function guideProgress() {
+    const count = checks[filter.selectedIndex].filter(Boolean).length;
+    $('#guide-status').textContent = count === steps.length ? 'All 4 steps complete.' : count+' of 4 steps complete';
+  }
+  filter.addEventListener('change',() => {
+    const idx = filter.selectedIndex;
+    $('#variant').textContent = guides[idx][0];
+    steps.forEach((step,i) => {
+      step.querySelector('span').textContent = guides[idx][i+1];
+      step.querySelector('input').checked = checks[idx][i];
+    });
+    guideProgress();
+  });
+  steps.forEach((step,i) => step.querySelector('input').addEventListener('change',e => {
+    checks[filter.selectedIndex][i] = e.target.checked;
+    guideProgress();
+  }));
+
+  const daily = [
+    ['Check the dryer lint screen.','laundry'],['Look under the sink for drips.','leak'],
+    ['Find your main water shut-off.','shutoff'],['Check the furnace filter size.','basement'],
+    ['Save a warranty receipt.','receipt'],['Test a smoke alarm.','alarm']
+  ];
+  const done = $('#tdone'), logged = new Set();
+  let day = 0;
+  function dailyStatus() {
+    const complete = logged.has(day);
+    done.setAttribute('aria-pressed',String(complete));
+    done.querySelector('span').textContent = complete ? 'Undo' : 'Done';
+    $('#buddy').src = complete ? 'kiko/party.png' : 'kiko/check.png';
+    $('#buddy').alt = complete ? 'Kiko celebrates a completed check' : 'Kiko, the golden key, with a checklist';
+    $('#tw').textContent = complete ? 'Check complete. You’ve finished '+logged.size+' of '+daily.length+' sample checks.' : 'One small job a day. Keep a streak going and collect badges along the way.';
+  }
+  $('#tnext').addEventListener('click',() => {
+    day = (day+1) % daily.length;
+    $('#tq').textContent = daily[day][0];
+    $('#daily-image').src = 'photos/'+daily[day][1]+'.webp';
+    dailyStatus();
+  });
+  done.addEventListener('click',() => {
+    if (logged.has(day)) logged.delete(day); else logged.add(day);
+    dailyStatus();
+  });
+})();
+</script>
 <script src="auth-return.js"></script>
 </body>
 </html>
